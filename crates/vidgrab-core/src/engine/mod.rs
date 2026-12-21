@@ -231,7 +231,11 @@ fn process_yt_dlp_line(
     last_progress: &mut DownloadProgress,
     progress_tx: &mpsc::UnboundedSender<DownloadProgress>,
 ) {
-    if let Some(path) = line.trim().strip_prefix(args::FINAL_PATH_PREFIX) {
+    if let Some(path) = line
+        .trim()
+        .strip_prefix(args::FINAL_PATH_PREFIX)
+        .or_else(|| line.trim().strip_prefix("VIDGRAB_FINAL_PATH:"))
+    {
         last_progress.output_path = Some(std::path::PathBuf::from(path.trim()));
         return;
     }
@@ -260,8 +264,6 @@ where
     if !req.url.starts_with("ytsearch") {
         CoreError::check_drm_url(&req.url)?;
     }
-
-    std::fs::create_dir_all(&req.output_dir)?;
 
     let mut cmd_args = args::build_args(req, settings);
     if !extra_args.is_empty() {
@@ -321,7 +323,8 @@ where
         };
     }
 
-    // Ensure ffmpeg is available before starting video/audio merges
+    // Desktop execution: ensure output directory and ffmpeg are ready before spawning yt-dlp
+    std::fs::create_dir_all(&req.output_dir)?;
     let _ = paths.effective_ffmpeg(settings)?;
 
     let yt_dlp = paths.effective_yt_dlp(settings);
@@ -335,6 +338,7 @@ where
 
     let mut cmd = Command::new(&yt_dlp);
     cmd.args(&cmd_args)
+        .env("PYTHONUNBUFFERED", "1")
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
     crate::configure_background_command(&mut cmd);
@@ -370,10 +374,17 @@ where
         last_progress
     });
 
+    let stderr_tx = progress_tx.clone();
     let stderr_task = tokio::spawn(async move {
         let mut reader = BufReader::new(stderr).lines();
         let mut err_buf = Vec::new();
+        let mut stderr_progress = DownloadProgress {
+            id: req_id,
+            status: DownloadStatus::Downloading,
+            ..Default::default()
+        };
         while let Ok(Some(line)) = reader.next_line().await {
+            process_yt_dlp_line(req_id, &line, &mut stderr_progress, &stderr_tx);
             warn!("yt-dlp stderr: {}", line);
             err_buf.push(line);
         }

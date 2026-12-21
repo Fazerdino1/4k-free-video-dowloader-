@@ -30,6 +30,13 @@ struct LineEvent {
     line: String,
 }
 
+#[derive(Debug, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+struct DownloadResp {
+    #[serde(default)]
+    exit_code: i32,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct ShareResp {
@@ -138,7 +145,7 @@ impl MobileEngineBridge for AndroidBridge {
                 }
                 Ok(())
             });
-            let _: serde_json::Value = handle
+            let resp: DownloadResp = handle
                 .run_mobile_plugin_async(
                     "runYtDlpDownload",
                     DownloadPayload {
@@ -149,6 +156,12 @@ impl MobileEngineBridge for AndroidBridge {
                 )
                 .await
                 .map_err(|e| CoreError::YtDlpFailed(format!("Android yt-dlp download: {e}")))?;
+            if resp.exit_code != 0 {
+                return Err(CoreError::YtDlpFailed(format!(
+                    "Android yt-dlp a échoué (code {})",
+                    resp.exit_code
+                )));
+            }
             Ok(())
         })
     }

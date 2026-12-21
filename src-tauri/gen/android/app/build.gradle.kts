@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.vidgrab.VidGrab"
         minSdk = 24
         targetSdk = 35
-        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "3000").toInt()
-        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.3.0")
+        versionCode = tauriProperties.getProperty("tauri.android.versionCode", "5001").toInt()
+        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.5.1")
         ndk {
             abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64"))
         }

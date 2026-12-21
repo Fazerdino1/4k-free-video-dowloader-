@@ -78,6 +78,7 @@ class NotificationArgs {
 class VidGrabAndroidPlugin(private val activity: Activity) : Plugin(activity) {
     private val workerPool = Executors.newCachedThreadPool()
     private val notifIdCounter = AtomicInteger(1000)
+    private val activeDownloads = AtomicInteger(0)
     private var tauriWebView: WebView? = null
 
     override fun load(webView: WebView) {
@@ -167,8 +168,29 @@ class VidGrabAndroidPlugin(private val activity: Activity) : Plugin(activity) {
         return Triple(mut, null, null)
     }
 
+    private fun startForegroundDownloadService() {
+        if (activeDownloads.incrementAndGet() != 1) return
+        runCatching {
+            val ctx = activity.applicationContext
+            val svcIntent = Intent(ctx, io.github.vidgrab.VidGrab.DownloadForegroundService::class.java).apply {
+                putExtra(io.github.vidgrab.VidGrab.DownloadForegroundService.EXTRA_TITLE, "Téléchargement en cours…")
+            }
+            ContextCompat.startForegroundService(ctx, svcIntent)
+        }
+    }
+
+    private fun stopForegroundDownloadService() {
+        if (activeDownloads.decrementAndGet() > 0) return
+        activeDownloads.set(0)
+        runCatching {
+            val ctx = activity.applicationContext
+            ctx.stopService(Intent(ctx, io.github.vidgrab.VidGrab.DownloadForegroundService::class.java))
+        }
+    }
+
     private fun publishStagedFiles(stageDir: File, originalDir: File?): File? {
-        var lastPublished: File? = null
+        var primaryPublished: File? = null
+        var fallbackPublished: File? = null
         val isAudio = originalDir?.absolutePath?.contains("/Music", ignoreCase = true) == true
         val relDir = if (isAudio) {
             "${Environment.DIRECTORY_MUSIC}/4kFreeDownloader"
@@ -176,13 +198,21 @@ class VidGrabAndroidPlugin(private val activity: Activity) : Plugin(activity) {
             "${Environment.DIRECTORY_DOWNLOADS}/4kFreeDownloader"
         }
 
-        val files = stageDir.listFiles()?.filter { it.isFile && !it.name.endsWith(".part") && !it.name.endsWith(".ytdl") }
-            ?: emptyList()
+        val ignoredExtensions = setOf("part", "ytdl", "temp", "jpg", "jpeg", "png", "webp")
+        val files = stageDir.listFiles()?.filter { file ->
+            val name = file.name.lowercase()
+            val ext = name.substringAfterLast('.', "")
+            file.isFile &&
+                !name.endsWith(".part") &&
+                !name.endsWith(".ytdl") &&
+                !name.contains(".part-frag") &&
+                ext !in ignoredExtensions
+        } ?: emptyList()
 
         for (file in files) {
+            val mime = guessMimeType(file.name)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val resolver = activity.contentResolver
-                val mime = guessMimeType(file.name)
                 val collection = when {
                     mime.startsWith("audio/") -> MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
                     mime.startsWith("video/") -> MediaStore.Video.Media.EXTERNAL_CONTENT_URI
@@ -196,25 +226,46 @@ class VidGrabAndroidPlugin(private val activity: Activity) : Plugin(activity) {
                 }
                 val uri = resolver.insert(collection, values)
                 if (uri != null) {
-                    runCatching {
+                    val copied = runCatching {
                         resolver.openOutputStream(uri)?.use { out ->
                             file.inputStream().use { input -> input.copyTo(out) }
-                        }
+                        } ?: error("openOutputStream returned null")
                         values.clear()
                         values.put(MediaStore.MediaColumns.IS_PENDING, 0)
                         resolver.update(uri, values, null, null)
+                        true
+                    }.getOrDefault(false)
+                    if (copied) {
+                        val dest = File(
+                            Environment.getExternalStoragePublicDirectory(
+                                if (isAudio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_DOWNLOADS
+                            ),
+                            "4kFreeDownloader/${file.name}"
+                        )
+                        if (mime.startsWith("video/") || mime.startsWith("audio/")) {
+                            primaryPublished = dest
+                        } else {
+                            fallbackPublished = dest
+                        }
+                    } else {
+                        runCatching { resolver.delete(uri, null, null) }
                     }
-                    lastPublished = File(
-                        Environment.getExternalStoragePublicDirectory(
-                            if (isAudio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_DOWNLOADS
-                        ),
-                        "4kFreeDownloader/${file.name}"
-                    )
+                }
+            } else if (originalDir != null) {
+                runCatching {
+                    originalDir.mkdirs()
+                    val dest = File(originalDir, file.name)
+                    file.copyTo(dest, overwrite = true)
+                    if (mime.startsWith("video/") || mime.startsWith("audio/")) {
+                        primaryPublished = dest
+                    } else {
+                        fallbackPublished = dest
+                    }
                 }
             }
         }
         stageDir.deleteRecursively()
-        return lastPublished
+        return primaryPublished ?: fallbackPublished
     }
 
     @Command
@@ -242,32 +293,63 @@ class VidGrabAndroidPlugin(private val activity: Activity) : Plugin(activity) {
     fun runYtDlpDownload(invoke: Invoke) {
         val parsed = invoke.parseArgs(DownloadArgs::class.java)
         workerPool.execute {
+            var stageDirToClean: File? = null
+            startForegroundDownloadService()
             try {
                 ensureInitialized()
-                val (finalArgs, stageDir, originalDir) = prepareScopedArgs(parsed.taskId, parsed.args)
+                val (scopedArgs, stageDir, originalDir) = prepareScopedArgs(parsed.taskId, parsed.args)
+                stageDirToClean = stageDir
+                val finalArgs = scopedArgs.toMutableList()
+                val ffmpegBin = File(activity.applicationContext.applicationInfo.nativeLibraryDir, "libffmpeg.so")
+                if (ffmpegBin.exists() && !finalArgs.contains("--ffmpeg-location")) {
+                    val insertIdx = (finalArgs.size - 2).coerceAtLeast(0)
+                    finalArgs.add(insertIdx, "--ffmpeg-location")
+                    finalArgs.add(insertIdx + 1, ffmpegBin.absolutePath)
+                }
                 val req = YoutubeDLRequest(emptyList<String>()).apply {
                     addCommands(finalArgs)
                 }
-                val resp = YoutubeDL.getInstance().execute(req, parsed.taskId) { _, _, line ->
-                    val payload = JSObject().apply {
-                        put("line", line)
+                var lastPct = -1f
+                var lastEmitMs = 0L
+                val resp = YoutubeDL.getInstance().execute(req, parsed.taskId) { progress, etaInSeconds, line ->
+                    if (line.isNotBlank()) {
+                        parsed.onLine?.send(JSObject().apply {
+                            put("line", line)
+                        })
                     }
-                    parsed.onLine?.send(payload)
+                    val now = System.currentTimeMillis()
+                    if (progress >= 0f && !line.trimStart().startsWith("download:") && (kotlin.math.abs(progress - lastPct) >= 0.5f || now - lastEmitMs >= 500L)) {
+                        lastPct = progress
+                        lastEmitMs = now
+                        parsed.onLine?.send(JSObject().apply {
+                            put("line", "VGPROG:$progress:$etaInSeconds")
+                        })
+                    }
+                }
+                if (resp.exitCode != 0) {
+                    stageDir?.deleteRecursively()
+                    invoke.reject("yt-dlp a échoué (code ${resp.exitCode})")
+                    return@execute
                 }
                 if (stageDir != null) {
                     val published = publishStagedFiles(stageDir, originalDir)
-                    if (published != null) {
-                        parsed.onLine?.send(JSObject().apply {
-                            put("line", "VIDGRAB_FINAL_PATH:${published.absolutePath}")
-                        })
+                    if (published == null) {
+                        invoke.reject("Aucun fichier média généré par yt-dlp (seule une miniature ou aucun média n'a été produit)")
+                        return@execute
                     }
+                    parsed.onLine?.send(JSObject().apply {
+                        put("line", "VGFINAL:${published.absolutePath}")
+                    })
                 }
                 invoke.resolve(JSObject().apply {
                     put("exitCode", resp.exitCode)
                 })
             } catch (e: Throwable) {
+                stageDirToClean?.deleteRecursively()
                 android.util.Log.e("VidGrabPlugin", "runYtDlpDownload error", e)
                 invoke.reject(e.message ?: "yt-dlp download failed")
+            } finally {
+                stopForegroundDownloadService()
             }
         }
     }

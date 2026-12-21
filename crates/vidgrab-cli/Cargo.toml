@@ -7,7 +7,7 @@ authors.workspace = true
 description = "Headless CLI for 4k free video dowloader (compatible servers, ARM, musl, containers)"
 
 [[bin]]
-name = "vidgrab-cli"
+name = "4k-free-video-dowloader-cli"
 path = "src/main.rs"
 
 [dependencies]

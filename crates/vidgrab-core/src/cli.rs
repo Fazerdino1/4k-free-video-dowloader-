@@ -21,7 +21,7 @@ const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub fn print_usage(program_name: &str, to_stderr: bool) {
     let text = format!(
         "\
-4k free video dowloader (vidgrab) v{APP_VERSION}
+4k free video dowloader v{APP_VERSION}
 Moteur Open Source yt-dlp + ffmpeg pour Linux & Windows (Desktop & Serveur Headless)
 
 USAGE :
@@ -64,7 +64,7 @@ pub async fn try_run_cli_from_args(args: &[String]) -> Option<i32> {
         return None;
     }
 
-    let bin = args.first().map(String::as_str).unwrap_or("vidgrab");
+    let bin = args.first().map(String::as_str).unwrap_or("4k-free-video-dowloader");
     let sub = args[1].as_str();
     let rest = &args[2..];
 
@@ -75,7 +75,7 @@ pub async fn try_run_cli_from_args(args: &[String]) -> Option<i32> {
             Some(0)
         }
         "-V" | "--version" | "version" => {
-            println!("4k free video dowloader (vidgrab) {APP_VERSION}");
+            println!("4k free video dowloader {APP_VERSION}");
             Some(0)
         }
         "diag" => Some(cmd_diag(rest)),
@@ -136,7 +136,7 @@ fn cmd_diag(args: &[String]) -> i32 {
         "yt-dlp       : {} (asset cible: {})",
         info.yt_dlp_path
             .as_deref()
-            .unwrap_or("non trouvé (exécutez `vidgrab update`)"),
+            .unwrap_or("non trouvé (exécutez `4k-free-video-dowloader update`)"),
         info.yt_dlp_asset
     );
     println!(
@@ -198,7 +198,7 @@ async fn cmd_analyze(args: &[String]) -> i32 {
     }
 
     let Some(target_url) = url else {
-        eprintln!("Usage : vidgrab analyze <URL> [--json] [--proxy <URL>]");
+        eprintln!("Usage : 4k-free-video-dowloader analyze <URL> [--json] [--proxy <URL>]");
         return 2;
     };
 
@@ -364,7 +364,7 @@ async fn cmd_download(args: &[String]) -> i32 {
     }
 
     let Some(target_url) = url else {
-        eprintln!("Usage : vidgrab download <URL> [-o DIR] [-q 1080] [--audio mp3]");
+        eprintln!("Usage : 4k-free-video-dowloader download <URL> [-o DIR] [-q 1080] [--audio mp3]");
         return 2;
     };
     req.url = target_url;
@@ -408,7 +408,7 @@ async fn cmd_download(args: &[String]) -> i32 {
 async fn cmd_ffmpeg(args: &[String]) -> i32 {
     let Some(action_raw) = args.first().map(String::as_str) else {
         eprintln!(
-            "Usage : vidgrab ffmpeg <remux|mp3|flac|h264|trim> <INPUT> [--start TS --end TS]"
+            "Usage : 4k-free-video-dowloader ffmpeg <remux|mp3|flac|h264|trim> <INPUT> [--start TS --end TS]"
         );
         return 2;
     };

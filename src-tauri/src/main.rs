@@ -27,7 +27,7 @@ fn main() {
         );
         eprintln!("Utilisez le mode ligne de commande sans interface graphique :");
         vidgrab_core::cli::print_usage(
-            cli_args.first().map(String::as_str).unwrap_or("vidgrab"),
+            cli_args.first().map(String::as_str).unwrap_or("4k-free-video-dowloader"),
             true,
         );
         std::process::exit(1);

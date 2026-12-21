@@ -9,7 +9,7 @@ name = "vidgrab_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [[bin]]
-name = "vidgrab"
+name = "4k-free-video-dowloader"
 path = "src/main.rs"
 
 [build-dependencies]

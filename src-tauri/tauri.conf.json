@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "4k free video dowloader",
-  "version": "0.4.0",
+  "version": "0.5.1",
   "identifier": "io.github.vidgrab.VidGrab",
   "build": {
     "frontendDist": "../crates/vidgrab-ui/dist"
@@ -53,11 +53,6 @@
         "desktopTemplate": "../packaging/desktop-tauri.hbs",
         "postInstallScript": "../packaging/post-install.sh",
         "files": {
-          "/usr/share/icons/hicolor/32x32/apps/4k-free-video-dowloader.png": "icons/32x32.png",
-          "/usr/share/icons/hicolor/64x64/apps/4k-free-video-dowloader.png": "icons/64x64.png",
-          "/usr/share/icons/hicolor/128x128/apps/4k-free-video-dowloader.png": "icons/128x128.png",
-          "/usr/share/icons/hicolor/256x256/apps/4k-free-video-dowloader.png": "icons/256x256.png",
-          "/usr/share/icons/hicolor/512x512/apps/4k-free-video-dowloader.png": "icons/icon.png",
           "/usr/share/pixmaps/4k-free-video-dowloader.png": "icons/128x128.png"
         }
       },
@@ -72,11 +67,6 @@
         "desktopTemplate": "../packaging/desktop-tauri.hbs",
         "postInstallScript": "../packaging/post-install.sh",
         "files": {
-          "/usr/share/icons/hicolor/32x32/apps/4k-free-video-dowloader.png": "icons/32x32.png",
-          "/usr/share/icons/hicolor/64x64/apps/4k-free-video-dowloader.png": "icons/64x64.png",
-          "/usr/share/icons/hicolor/128x128/apps/4k-free-video-dowloader.png": "icons/128x128.png",
-          "/usr/share/icons/hicolor/256x256/apps/4k-free-video-dowloader.png": "icons/256x256.png",
-          "/usr/share/icons/hicolor/512x512/apps/4k-free-video-dowloader.png": "icons/icon.png",
           "/usr/share/pixmaps/4k-free-video-dowloader.png": "icons/128x128.png"
         }
       }

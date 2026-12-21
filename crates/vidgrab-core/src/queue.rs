@@ -610,6 +610,10 @@ impl DownloadQueue {
         let queue_for_progress = self.clone();
 
         let forward_handle = tokio::spawn(async move {
+            let mut last_emit = std::time::Instant::now()
+                .checked_sub(std::time::Duration::from_millis(200))
+                .unwrap_or_else(std::time::Instant::now);
+            let mut last_status = DownloadStatus::Queued;
             while let Some(mut prog) = inner_rx.recv().await {
                 prog.retry_count = retry_meta.0;
                 prog.max_retries = retry_meta.1;
@@ -624,12 +628,21 @@ impl DownloadQueue {
                         item.progress = prog.clone();
                     }
                 }
-                let _ = queue_for_progress.progress_tx.send(prog);
+                let status_changed = prog.status != last_status;
+                let should_emit = status_changed
+                    || prog.status != DownloadStatus::Downloading
+                    || last_emit.elapsed() >= std::time::Duration::from_millis(80);
+                if should_emit {
+                    last_emit = std::time::Instant::now();
+                    last_status = prog.status;
+                    let _ = queue_for_progress.progress_tx.send(prog);
+                }
             }
         });
 
         let pids_ref = self.pids.clone();
-        let result = if crate::native_http::is_direct_media_url(&req.url)
+        let result = if crate::mobile_bridge::get().is_none()
+            && crate::native_http::is_direct_media_url(&req.url)
             && req.explicit_format_id.is_none()
             && req.clip_start.is_none()
             && req.clip_end.is_none()
@@ -748,9 +761,21 @@ impl DownloadQueue {
 
                 let current_settings = queue.settings.read().map(|s| s.clone()).unwrap_or_default();
                 let max_retries = current_settings.max_auto_retries.min(5);
-                queue
-                    .enrich_request_metadata(id, &mut req, &current_settings)
-                    .await;
+                if current_settings.auto_organize_by_channel && req.subfolder_name.is_none() {
+                    queue
+                        .enrich_request_metadata(id, &mut req, &current_settings)
+                        .await;
+                } else if req.thumbnail.is_none()
+                    || req.title == req.url
+                    || req.title == "Untitled"
+                {
+                    let q_bg = queue.clone();
+                    let mut req_bg = req.clone();
+                    let set_bg = current_settings.clone();
+                    tokio::spawn(async move {
+                        q_bg.enrich_request_metadata(id, &mut req_bg, &set_bg).await;
+                    });
+                }
                 let _ = queue.update_status(id, DownloadStatus::Downloading, None);
 
                 let result = queue

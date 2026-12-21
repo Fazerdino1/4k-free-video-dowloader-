@@ -9,8 +9,9 @@ use std::path::Path;
 use tokio::io::{AsyncSeekExt, AsyncWriteExt};
 use tokio::sync::mpsc;
 
-const DEFAULT_SEGMENTS: usize = 4;
+const DEFAULT_SEGMENTS: usize = 8;
 const MIN_RANGE_BYTES: u64 = 1024 * 512; // 512 KiB
+const WRITE_BUF_BYTES: usize = 256 * 1024; // 256 KiB
 
 /// Returns `true` if the URL points to a direct downloadable media file extension.
 #[must_use]
@@ -57,7 +58,7 @@ where
         tokio::fs::create_dir_all(parent).await?;
     }
 
-    let seg_count = segments.clamp(1, 8).max(DEFAULT_SEGMENTS.min(segments.max(1)));
+    let seg_count = segments.clamp(1, 16).max(DEFAULT_SEGMENTS.min(segments.max(1)));
     if supports_range && total_len.unwrap_or(0) >= MIN_RANGE_BYTES && seg_count > 1 {
         let total = total_len.unwrap_or(0);
         let file = tokio::fs::File::create(dest_path).await?;
@@ -87,13 +88,14 @@ where
                     .error_for_status()?;
                 let mut f = tokio::fs::OpenOptions::new().write(true).open(&path_c).await?;
                 f.seek(std::io::SeekFrom::Start(start)).await?;
+                let mut writer = tokio::io::BufWriter::with_capacity(WRITE_BUF_BYTES, f);
                 let mut stream = resp.bytes_stream();
                 while let Some(chunk_res) = stream.next().await {
                     let chunk = chunk_res?;
-                    f.write_all(&chunk).await?;
+                    writer.write_all(&chunk).await?;
                     let _ = tx_c.send(chunk.len() as u64);
                 }
-                f.flush().await?;
+                writer.flush().await?;
                 Ok::<(), CoreError>(())
             }));
         }
@@ -118,16 +120,17 @@ where
     // Single-stream fallback
     let resp = client.get(url).send().await?.error_for_status()?;
     let total = resp.content_length().or(total_len);
-    let mut f = tokio::fs::File::create(dest_path).await?;
+    let f = tokio::fs::File::create(dest_path).await?;
+    let mut writer = tokio::io::BufWriter::with_capacity(WRITE_BUF_BYTES, f);
     let mut stream = resp.bytes_stream();
     let mut downloaded = 0u64;
     while let Some(chunk_res) = stream.next().await {
         let chunk = chunk_res?;
-        f.write_all(&chunk).await?;
+        writer.write_all(&chunk).await?;
         downloaded += chunk.len() as u64;
         on_progress(downloaded, total);
     }
-    f.flush().await?;
+    writer.flush().await?;
     Ok(downloaded)
 }
 

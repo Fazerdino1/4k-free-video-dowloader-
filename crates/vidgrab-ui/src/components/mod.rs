@@ -116,11 +116,16 @@ pub fn render_download_card(item: &DownloadItem, i18n: &I18nCatalog) -> String {
             </div>
             <div class="item-actions">
                 <button class="row-btn" data-action="pause" data-id="{id}" title="Mettre en pause" aria-label="Pause">⏸</button>
-                <button class="row-btn" data-action="resume" data-id="{id}" title="Reprendre / Lire" aria-label="Resume">▶</button>
+                {resume_btn}
                 <button class="row-btn" data-action="open" data-id="{id}" data-out="{out_dir}" title="Ouvrir le dossier" aria-label="Open folder">📁</button>
                 <button class="row-btn" data-action="remove" data-id="{id}" title="Supprimer de la liste" aria-label="Remove">✕</button>
             </div>
         </article>"#,
+        resume_btn = if item.progress.status == DownloadStatus::Completed {
+            String::new()
+        } else {
+            format!(r#"<button class="row-btn" data-action="resume" data-id="{id}" title="Reprendre" aria-label="Resume">▶</button>"#)
+        },
         speed_span = if speed_info.is_empty() {
             String::new()
         } else {

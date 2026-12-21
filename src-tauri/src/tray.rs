@@ -25,7 +25,7 @@ pub fn configure_autostart_desktop_entry(enabled: bool) -> std::io::Result<()> {
         let run_key = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
         let value_name = "4k free video dowloader";
         if enabled {
-            let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("vidgrab.exe"));
+            let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("4k free video dowloader.exe"));
             let quoted = format!("\"{}\"", exe.display());
             let _ = std::process::Command::new("reg.exe")
                 .args([
@@ -48,11 +48,11 @@ pub fn configure_autostart_desktop_entry(enabled: bool) -> std::io::Result<()> {
         };
         let autostart_dir = cfg_dir.join("autostart");
         fs::create_dir_all(&autostart_dir)?;
-        let desktop_file = autostart_dir.join("vidgrab.desktop");
+        let desktop_file = autostart_dir.join("4k-free-video-dowloader.desktop");
         if enabled {
-            let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("/usr/bin/vidgrab"));
+            let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("/usr/bin/4k-free-video-dowloader"));
             let content = format!(
-                "[Desktop Entry]\nType=Application\nName=4k free video dowloader\nExec={}\nIcon=4k-free-video-dowloader\nStartupWMClass=vidgrab\nTerminal=false\nCategories=AudioVideo;Video;\n",
+                "[Desktop Entry]\nType=Application\nName=4k free video dowloader\nExec={}\nIcon=4k-free-video-dowloader\nStartupWMClass=4k-free-video-dowloader\nTerminal=false\nCategories=AudioVideo;Video;\n",
                 exe.display()
             );
             fs::write(desktop_file, content)?;

@@ -199,7 +199,7 @@ pub async fn run_serve(args: &[String]) -> i32 {
             return 1;
         }
     };
-    println!("vidgrab-cli serve actif sur http://{bind_addr}");
+    println!("4k-free-video-dowloader-cli serve actif sur http://{bind_addr}");
     if let Err(e) = axum::serve(listener, router).await {
         eprintln!("Erreur serveur HTTP: {e}");
         return 1;

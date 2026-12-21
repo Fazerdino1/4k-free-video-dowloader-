@@ -249,11 +249,60 @@ button, input, textarea {
 .toolbar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: 8px;
+  padding: 9px 18px;
   background: linear-gradient(180deg, var(--bg-toolbar) 0%, color-mix(in oklab, var(--bg-toolbar) 90%, var(--bg-window)) 100%);
   border-bottom: 1px solid var(--border);
   box-shadow: inset 0 1px 0 var(--border-subtle);
+}
+
+.pop-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.pop-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 90;
+}
+
+.pop-menu[hidden] {
+  display: none !important;
+}
+
+.pop-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+
+.pop-item:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.pop-sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
 }
 
 .toolbar-top {
@@ -466,18 +515,18 @@ button, input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-  min-height: 44px;
+  padding: 0 18px;
+  min-height: 40px;
   background-color: var(--bg-window);
   border-bottom: 1px solid var(--border);
-  gap: 16px;
+  gap: 12px;
 }
 
 .nav-tabs {
   display: flex;
   align-items: stretch;
-  gap: 6px;
-  height: 44px;
+  gap: 4px;
+  height: 40px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -841,11 +890,11 @@ button, input, textarea {
 
 .progress-track {
   width: 100%;
-  height: 5px;
+  height: 6px;
   background-color: var(--bg-input);
   border-radius: 999px;
   overflow: hidden;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .progress-track.hide-done {
@@ -857,6 +906,17 @@ button, input, textarea {
   background: linear-gradient(90deg, var(--brand), color-mix(in oklab, var(--brand) 75%, white));
   border-radius: 999px;
   transition: width 0.2s ease;
+}
+
+.progress-fill.bar-indeterminate {
+  width: 24% !important;
+  opacity: 0.78;
+  animation: vg-indet 1.2s ease-in-out infinite;
+}
+
+@keyframes vg-indet {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
 }
 
 .progress-fill.bar-error {
@@ -1531,12 +1591,79 @@ button, input, textarea {
   align-items: center;
 }
 
+.form-field > .pill-selector {
+  align-self: flex-start;
+}
+
+.settings-tabs-bar {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-window);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.settings-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-row-split {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-footer-bar {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-toolbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mono-textarea {
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+
 .accent-dot {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 2px solid transparent;
+  border: 2px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.accent-dot[data-accent="#10b981"] { background-color: #10b981; }
+.accent-dot[data-accent="#3b82f6"] { background-color: #3b82f6; }
+.accent-dot[data-accent="#f59e0b"] { background-color: #f59e0b; }
+.accent-dot[data-accent="#ec4899"] { background-color: #ec4899; }
+.accent-dot[data-accent="#8b5cf6"] { background-color: #8b5cf6; }
+
+.accent-dot:hover {
+  transform: scale(1.08);
 }
 
 .accent-dot[aria-checked="true"] {
@@ -2432,5 +2559,86 @@ body {
   }
   #modal-settings .btn-icon-close {
     color: #ffffff;
+  }
+}
+
+/* Studio Micro-Animations & Tactile Transitions */
+@keyframes vg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vg-modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes vg-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes vg-fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vg-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-backdrop:not([hidden]) {
+  animation: vg-fade-in 0.16s ease-out;
+}
+
+.modal-backdrop:not([hidden]) .modal {
+  animation: vg-modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pop-menu:not([hidden]) {
+  transform-origin: top right;
+  animation: vg-pop-in 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-pane:not([hidden]) {
+  animation: vg-fade-up 0.16s ease-out;
+}
+
+.toast:not([hidden]) {
+  animation: vg-toast-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.download-card {
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.download-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.download-card[data-status="downloading"] {
+  border-color: color-mix(in oklab, var(--brand) 42%, var(--border));
+}
+
+.btn, .tool-chip-btn, .btn-paste-hero, .pill-opt, .row-btn, .queue-btn {
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease;
+}
+
+.btn:active:not(:disabled),
+.tool-chip-btn:active:not(:disabled),
+.btn-paste-hero:active:not(:disabled),
+.pill-opt:active:not(:disabled),
+.row-btn:active:not(:disabled),
+.queue-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

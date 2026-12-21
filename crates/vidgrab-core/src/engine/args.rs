@@ -50,10 +50,25 @@ pub fn build_args(req: &DownloadRequest, settings: &Settings) -> Vec<String> {
         DuplicatePolicy::Overwrite => args.push("--force-overwrites".to_string()),
     }
 
-    // 3. Concurrent fragments & rate limiting
+    // 3. Concurrent fragments, chunking, network resilience & rate limiting
     let fragments = settings.concurrent_fragments.max(1);
     args.push("--concurrent-fragments".to_string());
     args.push(fragments.to_string());
+    args.push("--http-chunk-size".to_string());
+    args.push("10M".to_string());
+    args.push("--buffer-size".to_string());
+    args.push("128K".to_string());
+    args.push("--no-mtime".to_string());
+    args.push("--socket-timeout".to_string());
+    args.push("15".to_string());
+    args.push("--retries".to_string());
+    args.push("3".to_string());
+    args.push("--fragment-retries".to_string());
+    args.push("5".to_string());
+
+    if req.playlist_index.is_none() && !is_explicit_playlist_url(&req.url) {
+        args.push("--no-playlist".to_string());
+    }
 
     if settings.speed_limit_kbps > 0 {
         args.push("--limit-rate".to_string());
@@ -126,13 +141,22 @@ pub fn build_args(req: &DownloadRequest, settings: &Settings) -> Vec<String> {
     }
 
     // 6. Metadata, thumbnails, chapters & descriptions
-    if settings.embed_thumbnail && req.media_type != MediaType::SubtitlesOnly {
+    if settings.embed_thumbnail
+        && req.media_type != MediaType::SubtitlesOnly
+        && !cfg!(target_os = "android")
+    {
         args.push("--embed-thumbnail".to_string());
     }
-    if settings.embed_metadata && req.media_type != MediaType::SubtitlesOnly {
+    if settings.embed_metadata
+        && req.media_type != MediaType::SubtitlesOnly
+        && !cfg!(target_os = "android")
+    {
         args.push("--embed-metadata".to_string());
     }
-    if settings.embed_chapters && req.media_type == MediaType::Video {
+    if settings.embed_chapters
+        && req.media_type == MediaType::Video
+        && !cfg!(target_os = "android")
+    {
         args.push("--embed-chapters".to_string());
     }
     if settings.split_chapters && req.media_type != MediaType::SubtitlesOnly {
@@ -221,6 +245,8 @@ pub fn build_analyze_args(url: &str, flat_playlist: bool, settings: &Settings) -
     ];
     if flat_playlist {
         args.push("--flat-playlist".to_string());
+    } else if !is_explicit_playlist_url(url) {
+        args.push("--no-playlist".to_string());
     }
     append_network_args(&mut args, url, settings);
     args.push("--".to_string());
@@ -239,6 +265,16 @@ pub fn build_subscription_archive_args(archive_file: &Path, max_downloads: u32) 
         args.push(max_downloads.to_string());
     }
     args
+}
+
+fn is_explicit_playlist_url(url: &str) -> bool {
+    let lower = url.to_ascii_lowercase();
+    lower.contains("/playlist?")
+        || lower.contains("/channel/")
+        || lower.contains("/@")
+        || lower.contains("/c/")
+        || lower.contains("/user/")
+        || lower.starts_with("ytsearch")
 }
 
 fn build_video_format_selector(req: &DownloadRequest) -> String {
@@ -277,7 +313,20 @@ fn build_video_format_selector(req: &DownloadRequest) -> String {
         format!("bestaudio[language={first_lang}]/bestaudio")
     };
 
-    if v_filter_str == fallback_height {
+    if cfg!(target_os = "android") && req.audio_languages.is_empty() && !req.prefer_hdr {
+        format!(
+            "best[height<={h}][ext=mp4]/bestvideo{v_filter_str}+{audio_selector}/best{fallback_height}/best",
+            h = req.target_height.unwrap_or(1080)
+        )
+    } else if req.video_container == vidgrab_shared::VideoContainer::Mp4
+        && req.video_codec == vidgrab_shared::VideoCodec::Auto
+        && req.audio_languages.is_empty()
+        && !req.prefer_hdr
+    {
+        format!(
+            "bestvideo{v_filter_str}[ext=mp4]+bestaudio[ext=m4a]/bestvideo{v_filter_str}+{audio_selector}/best{fallback_height}[ext=mp4]/best{fallback_height}/best"
+        )
+    } else if v_filter_str == fallback_height {
         format!("bestvideo{fallback_height}+{audio_selector}/best{fallback_height}/best")
     } else {
         format!(

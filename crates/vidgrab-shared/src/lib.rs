@@ -820,7 +820,7 @@ impl Default for Settings {
             audio_output_dir: PathBuf::from("Music"),
             filename_template: String::from("%(title)s [%(id)s].%(ext)s"),
             concurrent_downloads: 3,
-            concurrent_fragments: 4,
+            concurrent_fragments: 16,
             speed_limit_kbps: 0,
             duplicate_policy: DuplicatePolicy::Rename,
             auto_organize_by_channel: false,
@@ -829,9 +829,9 @@ impl Default for Settings {
             schedule_end_hour: 7,
             max_auto_retries: 2,
 
-            embed_thumbnail: true,
-            embed_metadata: true,
-            embed_chapters: true,
+            embed_thumbnail: false,
+            embed_metadata: false,
+            embed_chapters: false,
             split_chapters: false,
             write_description: false,
 

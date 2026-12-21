@@ -63,8 +63,8 @@ if [ "$DO_LINUX" -eq 1 ]; then
   fi
 
   mkdir -p "$DIST_DIR/linux"
-  cp target/release/vidgrab "$DIST_DIR/linux/vidgrab"
-  cp target/release/vidgrab-cli "$DIST_DIR/linux/vidgrab-cli"
+  cp -f --remove-destination target/release/4k-free-video-dowloader "$DIST_DIR/linux/4k-free-video-dowloader"
+  cp -f --remove-destination target/release/4k-free-video-dowloader-cli "$DIST_DIR/linux/4k-free-video-dowloader-cli"
   find target/release/bundle/deb -maxdepth 1 -name "*${VERSION}*.deb" -exec cp {} "$DIST_DIR/linux/" \; 2>/dev/null || true
   find target/release/bundle/rpm -maxdepth 1 -name "*${VERSION}*.rpm" -exec cp {} "$DIST_DIR/linux/" \; 2>/dev/null || true
   find target/release/bundle/appimage -maxdepth 1 -name "*${VERSION}*.AppImage" -exec cp {} "$DIST_DIR/linux/" \; 2>/dev/null || true
@@ -82,14 +82,14 @@ if [ "$DO_WINDOWS" -eq 1 ]; then
     cargo build --release --target x86_64-pc-windows-gnu --workspace
 
     mkdir -p "$DIST_DIR/windows/bundle"
-    cp target/x86_64-pc-windows-gnu/release/vidgrab.exe "$DIST_DIR/windows/4k free video dowloader.exe"
-    cp target/x86_64-pc-windows-gnu/release/vidgrab-cli.exe "$DIST_DIR/windows/vidgrab-cli.exe"
+    cp target/x86_64-pc-windows-gnu/release/4k-free-video-dowloader.exe "$DIST_DIR/windows/4k free video dowloader.exe"
+    cp target/x86_64-pc-windows-gnu/release/4k-free-video-dowloader-cli.exe "$DIST_DIR/windows/4k-free-video-dowloader-cli.exe"
     if [ -f target/x86_64-pc-windows-gnu/release/WebView2Loader.dll ]; then
       cp target/x86_64-pc-windows-gnu/release/WebView2Loader.dll "$DIST_DIR/windows/WebView2Loader.dll"
       cp "$DIST_DIR/windows/WebView2Loader.dll" "$DIST_DIR/windows/bundle/"
     fi
     cp "$DIST_DIR/windows/4k free video dowloader.exe" "$DIST_DIR/windows/bundle/"
-    cp "$DIST_DIR/windows/vidgrab-cli.exe" "$DIST_DIR/windows/bundle/"
+    cp "$DIST_DIR/windows/4k-free-video-dowloader-cli.exe" "$DIST_DIR/windows/bundle/"
     [ -f LICENSE ] && cp LICENSE "$DIST_DIR/windows/bundle/LICENSE"
     if command -v zip >/dev/null 2>&1; then
       (cd "$DIST_DIR/windows/bundle" && zip -qr "../4k free video dowloader_${VERSION}_windows_x64.zip" .)

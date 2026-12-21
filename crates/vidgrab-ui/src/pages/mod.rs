@@ -149,65 +149,37 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
         </div>
     </div>
 
-    <!-- 1. Top Desktop Menu Bar -->
-    <nav class="menubar" aria-label="Menu principal">
-        <div class="menubar-items">
-            <span class="app-brand-chip">
-                <img class="app-brand-logo" src="{APP_LOGO_DATA_URI}" alt="" width="20" height="20" />
-                <span>{app_title}</span>
-            </span>
-            <button id="menu-file" type="button" class="menu-btn" title="Importer ou exporter la liste au format JSON">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <span data-i18n="menu_file">Fichier JSON</span>
-            </button>
-            <button id="menu-edit" type="button" class="menu-btn" title="Coller une URL depuis le presse-papiers (Ctrl+V)">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span data-i18n="menu_edit">Coller (Ctrl+V)</span>
-            </button>
-            <button id="menu-subs" type="button" class="menu-btn">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span data-i18n="menu_subs">Abonnements</span>
-            </button>
-            <button id="menu-logs" type="button" class="menu-btn">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                <span data-i18n="menu_logs">Logs</span>
-            </button>
-            <button id="menu-help" type="button" class="menu-btn">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span data-i18n="menu_help">Sites supportés</span>
-            </button>
-        </div>
-        <div class="menubar-status">
-            <span id="sched-pill" class="sched-pill" hidden>
-                <span id="sched-pill-text">Hors plage horaire</span>
-                <button id="btn-sched-now" type="button" class="queue-btn">Télécharger maintenant</button>
-            </span>
-            <span class="badge-free" data-i18n="badge_free">Open Source • Illimité</span>
-        </div>
-    </nav>
-
-    <!-- 2. Main Action Toolbar + Smart Mode Preset Dock -->
+    <!-- 1. Unified Compact Desktop Header -->
     <header class="toolbar" role="toolbar" aria-label="Barre d'outils principale">
         <div class="toolbar-top">
             <div class="toolbar-actions-left">
+                <span class="app-brand-chip">
+                    <img class="app-brand-logo" src="{APP_LOGO_DATA_URI}" alt="" width="20" height="20" />
+                    <span>{app_title}</span>
+                </span>
                 <button id="btn-paste" type="button" class="btn-paste-hero" aria-label="{paste_label} (Ctrl+V)">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                     <span data-i18n="btn_paste">{paste_label}</span>
                 </button>
 
                 <button id="btn-smart" type="button" class="smart-switch" aria-pressed="{smart_pressed}" title="{smart_label}">
                     <span class="bulb-circle">
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                     </span>
                     <span data-i18n="btn_smart">Mode intelligent</span>
+                </button>
+
+                <button id="btn-browser" type="button" class="tool-chip-btn android-hide" title="Ouvrir le navigateur intégré" aria-label="{browser_label}">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span data-i18n="fab_browser">Navigateur</span>
                 </button>
             </div>
 
             <div class="toolbar-right">
-                <button id="btn-bulk" type="button" class="tool-chip-btn" title="{bulk_label}" aria-label="{bulk_label}">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span data-i18n="btn_bulk_short">Import lot</span>
-                </button>
+                <span id="sched-pill" class="sched-pill" hidden>
+                    <span id="sched-pill-text">Hors plage horaire</span>
+                    <button id="btn-sched-now" type="button" class="queue-btn">Télécharger maintenant</button>
+                </span>
                 <button id="btn-subscriptions" type="button" class="tool-chip-btn" title="{subs_label}" aria-label="{subs_label}">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     <span data-i18n="btn_subs_short">Abonnements</span>
@@ -216,10 +188,21 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                     <span data-i18n="btn_settings_short">Paramètres</span>
                 </button>
+                <div class="pop-wrap">
+                    <button id="btn-more-menu" type="button" class="tool-chip-btn" title="Plus d'outils" aria-haspopup="true" aria-expanded="false">⋯</button>
+                    <div id="more-menu-pop" class="pop-menu" hidden>
+                        <button id="btn-bulk" type="button" class="pop-item" data-i18n="btn_bulk_short">Import lot</button>
+                        <button id="menu-file" type="button" class="pop-item" data-i18n="menu_file">Importer / Exporter JSON</button>
+                        <button id="menu-tools" type="button" class="pop-item">Trim vidéo &amp; Whisper</button>
+                        <hr class="pop-sep" />
+                        <button id="menu-logs" type="button" class="pop-item" data-i18n="menu_logs">Logs</button>
+                        <button id="menu-help" type="button" class="pop-item" data-i18n="menu_help">Sites supportés</button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="smart-inline-bar" role="group" aria-label="Préréglages du mode intelligent">
+        <div id="smart-inline-bar" class="smart-inline-bar" role="group" aria-label="Préréglages du mode intelligent" hidden>
             <input type="hidden" id="quick-type" value="video" />
             <input type="hidden" id="quick-height" value="1080" />
             <input type="hidden" id="quick-container" value="mkv" />
@@ -287,63 +270,44 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <span data-i18n="tab_yt_search">YouTube</span>
             </button>
-            <button type="button" id="tab-open-subs" class="nav-tab" role="tab" data-filter="subscriptions" aria-selected="false">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span data-i18n="tab_subs_mgr">Abonnements</span>
-            </button>
         </div>
         <div class="subbar-right">
-            <span id="status-count" class="count-pill">{count} élément(s)</span>
-            <div class="search-box">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input id="search-input" type="search" placeholder="{search_ph}" aria-label="{search_ph}" />
-            </div>
-        </div>
-    </section>
-
-    <!-- 3b. Global Queue Controls & Grouping Bar -->
-    <div id="queue-bar" class="queue-bar" aria-label="Contrôles de la file">
-        <div class="queue-bar-left">
             <span id="queue-summary" class="queue-summary" hidden></span>
-            <button id="btn-pause-all" type="button" class="queue-btn">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                <span data-i18n="q_pause_all">Tout pauser</span>
-            </button>
-            <button id="btn-resume-all" type="button" class="queue-btn">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <span data-i18n="q_resume_all">Tout reprendre</span>
-            </button>
-            <button id="btn-retry-failed" type="button" class="queue-btn">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                <span data-i18n="q_retry_err">Relancer erreurs</span>
-            </button>
-            <button id="btn-clear-finished" type="button" class="queue-btn">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-                <span data-i18n="q_clear_done">Nettoyer terminés</span>
-            </button>
-        </div>
-        <div class="queue-bar-right">
             <select id="filter-status" class="queue-btn" aria-label="Filtrer par statut" title="Filtrer par statut">
-                <option value="all">Statut : Tous</option>
+                <option value="all">Tous</option>
                 <option value="active">En cours</option>
                 <option value="completed">Terminés</option>
                 <option value="failed">Échecs</option>
                 <option value="paused">En pause</option>
             </select>
-            <select id="toolbar-speed-limit" class="queue-btn" aria-label="Limite de vitesse" title="Limite de vitesse">
-                <option value="0">Vitesse : Illimitée</option>
-                <option value="512">512 KiB/s</option>
-                <option value="1024">1 MiB/s</option>
-                <option value="2048">2 MiB/s</option>
-                <option value="5120">5 MiB/s</option>
-                <option value="10240">10 MiB/s</option>
-            </select>
-            <button id="btn-toggle-groups" type="button" class="queue-btn" aria-pressed="false">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span data-i18n="q_group_pl">Grouper playlists</span>
-            </button>
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="search-input" type="search" placeholder="{search_ph}" aria-label="{search_ph}" />
+            </div>
+            <div class="pop-wrap">
+                <button id="btn-queue-menu" type="button" class="queue-btn" title="Actions de la file" aria-haspopup="true" aria-expanded="false">File ▾</button>
+                <div id="queue-menu-pop" class="pop-menu" hidden>
+                    <button id="btn-pause-all" type="button" class="pop-item" data-i18n="q_pause_all">Tout pauser</button>
+                    <button id="btn-resume-all" type="button" class="pop-item" data-i18n="q_resume_all">Tout reprendre</button>
+                    <button id="btn-retry-failed" type="button" class="pop-item" data-i18n="q_retry_err">Relancer erreurs</button>
+                    <button id="btn-clear-finished" type="button" class="pop-item" data-i18n="q_clear_done">Nettoyer terminés</button>
+                    <hr class="pop-sep" />
+                    <button id="btn-toggle-groups" type="button" class="pop-item" aria-pressed="false" data-i18n="q_group_pl">Grouper playlists</button>
+                    <div class="pop-item" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:default;">
+                        <span>Vitesse</span>
+                        <select id="toolbar-speed-limit" class="queue-btn" aria-label="Limite de vitesse">
+                            <option value="0">Illimitée</option>
+                            <option value="512">512 KiB/s</option>
+                            <option value="1024">1 MiB/s</option>
+                            <option value="2048">2 MiB/s</option>
+                            <option value="5120">5 MiB/s</option>
+                            <option value="10240">10 MiB/s</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
     {v4_dash}
 
@@ -380,12 +344,6 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
             <span class="mob-fab-text" data-i18n="mob_paste_link">PASTE LINK</span>
         </button>
     </div>
-
-    <!-- 5. Floating Built-in Browser Button (Desktop only) -->
-    <button id="btn-browser" type="button" class="fab-browser android-hide" title="Ouvrir le navigateur intégré (YouTube, Vimeo, TikTok, Cookies)" aria-label="{browser_label}">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span data-i18n="fab_browser">Navigateur</span>
-    </button>
 
     <!-- Clipboard Monitor Banner & Shutdown Countdown Banner & Toast -->
     <div id="clipboard-banner" class="clipboard-banner" hidden>
@@ -667,18 +625,11 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
     {settings_modal}
     {logs_modal}
 
-    <!-- 6. Status Bar -->
+    <!-- 6. Minimal Status Footer -->
     <footer class="statusbar" role="status">
-        <div class="status-engine-wrap">
-            <span class="engine-dot" aria-hidden="true"></span>
-            <span data-i18n="status_engine">Moteur : yt-dlp + ffmpeg</span>
-            <span aria-hidden="true">•</span>
-            <span id="status-platform">Linux</span>
-        </div>
-        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-            <span id="status-disk">Disque : —</span>
-            <span id="status-speed">Vitesse totale : {total_speed_str}</span>
-        </div>
+        <span id="status-speed" style="display:none;">{total_speed_str}</span>
+        <span id="status-platform" hidden>Linux</span>
+        <span id="status-disk" style="margin-inline-start:auto;">Disque : —</span>
     </footer>
 
     <script>{client_js}</script>
@@ -690,7 +641,6 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
         app_title = html_escape(i18n.t("app-title")),
         paste_label = html_escape(i18n.t("toolbar-paste")),
         smart_label = html_escape(i18n.t("toolbar-smart-mode")),
-        bulk_label = html_escape(i18n.t("toolbar-bulk-import")),
         subs_label = html_escape(i18n.t("toolbar-subscriptions")),
         browser_label = html_escape(i18n.t("toolbar-browser")),
         settings_label = html_escape(i18n.t("toolbar-settings")),
@@ -707,9 +657,10 @@ pub fn render_app_shell(items: &[DownloadItem], settings: &Settings) -> String {
         tpl = html_escape(&settings.filename_template),
         sub_btn = html_escape(i18n.t("dialog-subscribe-btn")),
         dl_btn = html_escape(i18n.t("dialog-download-btn")),
-        count = items.len(),
         subs_modal = SUBS_MODAL_HTML,
-        settings_modal = SETTINGS_MODAL_HTML.replace("<!--V4_SETTINGS-->", dashboard::render_v4_settings_section()),
+        settings_modal = SETTINGS_MODAL_HTML
+            .replace("<!--V4_SETTINGS-->", dashboard::render_v4_settings_section())
+            .replace("<!--V4_DOMAIN_PROFILES-->", dashboard::render_v4_domain_profiles_section()),
         logs_modal = LOGS_MODAL_HTML,
         total_speed_str = total_speed_str,
         client_js = CLIENT_JS,
@@ -776,20 +727,20 @@ const SUBS_MODAL_HTML: &str = r##"    <!-- Modal 3: Subscriptions Manager -->
 
 const SETTINGS_MODAL_HTML: &str = r##"    <!-- Modal 4: Settings Window (4 Tabs) -->
     <div id="modal-settings" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settings-dlg-title">
-        <div class="modal">
+        <div class="modal modal-settings">
             <div class="modal-header">
-                <span id="settings-dlg-title">Paramètres — 4k free video dowloader</span>
+                <span id="settings-dlg-title">Paramètres</span>
                 <button id="btn-close-settings" type="button" class="btn btn-icon-close" aria-label="Fermer">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
+            <div class="modal-tabs settings-tabs-bar" role="tablist">
+                <button type="button" class="queue-btn" data-stab="general" aria-pressed="true">Général</button>
+                <button type="button" class="queue-btn" data-stab="downloads" aria-pressed="false">Téléchargements</button>
+                <button type="button" class="queue-btn" data-stab="network" aria-pressed="false">Réseau &amp; Cookies</button>
+                <button type="button" class="queue-btn" data-stab="advanced" aria-pressed="false">Avancé &amp; Horaires</button>
+            </div>
             <div class="modal-body">
-                <div class="modal-tabs" role="tablist">
-                    <button type="button" class="queue-btn" data-stab="general" aria-pressed="true">Général</button>
-                    <button type="button" class="queue-btn" data-stab="downloads" aria-pressed="false">Téléchargements</button>
-                    <button type="button" class="queue-btn" data-stab="network" aria-pressed="false">Réseau &amp; Cookies</button>
-                    <button type="button" class="queue-btn" data-stab="advanced" aria-pressed="false">Avancé &amp; Horaires</button>
-                </div>
 
                 <!-- Tab 1: General -->
                 <div class="tab-pane" data-pane="general">
@@ -797,124 +748,135 @@ const SETTINGS_MODAL_HTML: &str = r##"    <!-- Modal 4: Settings Window (4 Tabs)
                     <input type="hidden" id="set-theme" value="system" />
                     <input type="hidden" id="set-accent" value="#10b981" />
                     <input type="hidden" id="set-post-action" value="notify" />
-                    <div class="form-grid">
-                        <div class="form-field">
-                            <span>Langue de l’interface</span>
-                            <div class="pill-selector" data-target="set-language">
-                                <button type="button" class="pill-opt" data-val="fr" aria-checked="true">Français</button>
-                                <button type="button" class="pill-opt" data-val="en" aria-checked="false">English</button>
+                    <div class="settings-card">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <span>Langue de l’interface</span>
+                                <div class="pill-selector" data-target="set-language">
+                                    <button type="button" class="pill-opt" data-val="fr" aria-checked="true">Français</button>
+                                    <button type="button" class="pill-opt" data-val="en" aria-checked="false">English</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-field">
-                            <span>Thème visuel</span>
-                            <div class="pill-selector" data-target="set-theme">
-                                <button type="button" class="pill-opt" data-val="system" aria-checked="true">Système</button>
-                                <button type="button" class="pill-opt" data-val="dark" aria-checked="false">Dark</button>
-                                <button type="button" class="pill-opt" data-val="oled" aria-checked="false">OLED</button>
-                                <button type="button" class="pill-opt" data-val="light" aria-checked="false">Clair</button>
+                            <div class="form-field">
+                                <span>Thème visuel</span>
+                                <div class="pill-selector" data-target="set-theme">
+                                    <button type="button" class="pill-opt" data-val="system" aria-checked="true">Système</button>
+                                    <button type="button" class="pill-opt" data-val="dark" aria-checked="false">Sombre</button>
+                                    <button type="button" class="pill-opt" data-val="oled" aria-checked="false">OLED</button>
+                                    <button type="button" class="pill-opt" data-val="light" aria-checked="false">Clair</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-field">
-                            <span>Couleur d’accent</span>
-                            <div id="set-accent-dots" class="accent-dots">
-                                <button type="button" class="accent-dot" data-accent="#10b981" style="background:#10b981;" title="Émeraude" aria-checked="true"></button>
-                                <button type="button" class="accent-dot" data-accent="#3b82f6" style="background:#3b82f6;" title="Bleu" aria-checked="false"></button>
-                                <button type="button" class="accent-dot" data-accent="#f59e0b" style="background:#f59e0b;" title="Ambre" aria-checked="false"></button>
-                                <button type="button" class="accent-dot" data-accent="#ec4899" style="background:#ec4899;" title="Rose" aria-checked="false"></button>
-                                <button type="button" class="accent-dot" data-accent="#8b5cf6" style="background:#8b5cf6;" title="Violet" aria-checked="false"></button>
+                            <div class="form-field">
+                                <span>Couleur d’accent</span>
+                                <div id="set-accent-dots" class="accent-dots">
+                                    <button type="button" class="accent-dot" data-accent="#10b981" title="Émeraude" aria-checked="true"></button>
+                                    <button type="button" class="accent-dot" data-accent="#3b82f6" title="Bleu" aria-checked="false"></button>
+                                    <button type="button" class="accent-dot" data-accent="#f59e0b" title="Ambre" aria-checked="false"></button>
+                                    <button type="button" class="accent-dot" data-accent="#ec4899" title="Rose" aria-checked="false"></button>
+                                    <button type="button" class="accent-dot" data-accent="#8b5cf6" title="Violet" aria-checked="false"></button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-field">
-                            <span>Action en fin de file</span>
-                            <div class="pill-selector" data-target="set-post-action">
-                                <button type="button" class="pill-opt" data-val="nothing" aria-checked="false">Aucune</button>
-                                <button type="button" class="pill-opt" data-val="notify" aria-checked="true">Notifier</button>
-                                <button type="button" class="pill-opt android-hide" data-val="shutdown_system" aria-checked="false">Éteindre PC</button>
+                            <div class="form-field">
+                                <span>Action en fin de file</span>
+                                <div class="pill-selector" data-target="set-post-action">
+                                    <button type="button" class="pill-opt" data-val="nothing" aria-checked="false">Aucune</button>
+                                    <button type="button" class="pill-opt" data-val="notify" aria-checked="true">Notifier</button>
+                                    <button type="button" class="pill-opt android-hide" data-val="shutdown_system" aria-checked="false">Éteindre PC</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="check-grid">
-                        <label class="check-field android-hide"><input id="set-autostart" type="checkbox" /><span>Lancer au démarrage</span></label>
-                        <label class="check-field android-hide"><input id="set-min-tray" type="checkbox" checked /><span>Réduire dans le tray à la fermeture</span></label>
-                        <label class="check-field"><input id="set-auto-clip" type="checkbox" checked /><span>Détecter les liens du presse-papiers</span></label>
-                        <label class="check-field"><input id="set-notifications" type="checkbox" checked /><span>Notifications bureau et bannières</span></label>
+                    <div class="settings-card">
+                        <div class="check-grid">
+                            <label class="check-field android-hide"><input id="set-autostart" type="checkbox" /><span>Lancer au démarrage</span></label>
+                            <label class="check-field android-hide"><input id="set-min-tray" type="checkbox" checked /><span>Réduire dans le tray à la fermeture</span></label>
+                            <label class="check-field"><input id="set-auto-clip" type="checkbox" checked /><span>Détecter les liens du presse-papiers</span></label>
+                            <label class="check-field"><input id="set-notifications" type="checkbox" checked /><span>Notifications bureau et bannières</span></label>
+                        </div>
                     </div>
-                    <div class="form-row" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-surface);">
+                    <div class="settings-card settings-row-split">
                         <div style="display:flex;flex-direction:column;gap:2px;">
-                            <span style="font-size:12.5px;font-weight:600;color:var(--text-main);">Notifications de téléchargement</span>
-                            <span id="notifications-status-hint" style="font-size:11.5px;color:var(--text-muted);">Les alertes système et bannières toast sont activées</span>
+                            <span style="font-size:12.5px;font-weight:600;color:var(--text-main);">Alertes de téléchargement</span>
+                            <span id="notifications-status-hint" style="font-size:11.5px;color:var(--text-muted);">Les alertes système et bannières sont activées</span>
                         </div>
-                        <button id="btn-toggle-notifications" type="button" class="btn" aria-pressed="false">🔕 Retirer les notifications</button>
+                        <button id="btn-toggle-notifications" type="button" class="btn" aria-pressed="false">Désactiver</button>
                     </div>
                 </div>
 
                 <!-- Tab 2: Downloads & Metadata -->
                 <div class="tab-pane" data-pane="downloads" hidden>
                     <input type="hidden" id="set-duplicate" value="rename" />
-                    <div class="form-grid">
+                    <div class="settings-card">
+                        <div class="form-grid">
+                            <label class="form-field">
+                                <span>Dossier Vidéos</span>
+                                <div class="input-row">
+                                    <input id="set-video-dir" type="text" />
+                                    <button id="btn-browse-set-video" type="button" class="btn">Parcourir</button>
+                                </div>
+                            </label>
+                            <label class="form-field">
+                                <span>Dossier Audio</span>
+                                <div class="input-row">
+                                    <input id="set-audio-dir" type="text" />
+                                    <button id="btn-browse-set-audio" type="button" class="btn">Parcourir</button>
+                                </div>
+                            </label>
+                        </div>
                         <label class="form-field">
-                            <span>Dossier Vidéos par défaut</span>
-                            <div class="input-row">
-                                <input id="set-video-dir" type="text" />
-                                <button id="btn-browse-set-video" type="button" class="btn">Parcourir…</button>
-                            </div>
-                        </label>
-                        <label class="form-field">
-                            <span>Dossier Audio par défaut</span>
-                            <div class="input-row">
-                                <input id="set-audio-dir" type="text" />
-                                <button id="btn-browse-set-audio" type="button" class="btn">Parcourir…</button>
+                            <span>Modèle de nom de fichier</span>
+                            <input id="set-template" type="text" />
+                            <div class="token-chips" data-token-target="set-template">
+                                <button type="button" class="token-chip" data-token="%(title)s">+ Titre</button>
+                                <button type="button" class="token-chip" data-token="%(uploader)s">+ Chaîne</button>
+                                <button type="button" class="token-chip" data-token="%(upload_date)s">+ Date</button>
+                                <button type="button" class="token-chip" data-token="%(id)s">+ ID</button>
+                                <button type="button" class="token-chip" data-token="%(height)sp">+ Résolution</button>
+                                <button type="button" class="token-chip" data-token="%(fps)sfps">+ FPS</button>
+                                <button type="button" class="token-chip" data-token="%(playlist_index)02d">+ Index</button>
                             </div>
                         </label>
                     </div>
-                    <label class="form-field">
-                        <span>Modèle de nom de fichier par défaut</span>
-                        <input id="set-template" type="text" />
-                        <div class="token-chips" data-token-target="set-template">
-                            <button type="button" class="token-chip" data-token="%(title)s">+ Titre</button>
-                            <button type="button" class="token-chip" data-token="%(uploader)s">+ Chaîne</button>
-                            <button type="button" class="token-chip" data-token="%(upload_date)s">+ Date</button>
-                            <button type="button" class="token-chip" data-token="%(id)s">+ ID</button>
-                            <button type="button" class="token-chip" data-token="%(height)sp">+ Résolution</button>
-                            <button type="button" class="token-chip" data-token="%(fps)sfps">+ FPS</button>
-                            <button type="button" class="token-chip" data-token="%(playlist_index)02d">+ Index</button>
-                        </div>
-                    </label>
-                    <div class="form-grid">
-                        <label class="form-field">
-                            <span>Téléchargements simultanés (1–10)</span>
-                            <input id="set-concurrent" type="number" min="1" max="10" value="3" />
-                        </label>
-                        <label class="form-field">
-                            <span>Fragments parallèles (1–16)</span>
-                            <input id="set-fragments" type="number" min="1" max="16" value="4" />
-                        </label>
-                        <label class="form-field">
-                            <span>Limite de vitesse (KiB/s, 0 = illimitée)</span>
-                            <input id="set-speed-limit" type="number" min="0" value="0" />
-                        </label>
-                        <label class="form-field" for="set-max-retries">
-                            <span>Reprises auto en cas d'erreur réseau (0–5)</span>
-                            <input id="set-max-retries" type="number" min="0" max="5" value="2" />
-                        </label>
-                        <div class="form-field">
-                            <span>Gestion des doublons</span>
-                            <div class="pill-selector" data-target="set-duplicate">
-                                <button type="button" class="pill-opt" data-val="rename" aria-checked="true">Renommer</button>
-                                <button type="button" class="pill-opt" data-val="skip" aria-checked="false">Ignorer</button>
-                                <button type="button" class="pill-opt" data-val="overwrite" aria-checked="false">Écraser</button>
+                    <div class="settings-card">
+                        <div class="form-grid">
+                            <label class="form-field">
+                                <span>Téléchargements simultanés (1–10)</span>
+                                <input id="set-concurrent" type="number" min="1" max="10" value="3" />
+                            </label>
+                            <label class="form-field">
+                                <span>Fragments parallèles (1–16)</span>
+                                <input id="set-fragments" type="number" min="1" max="16" value="8" />
+                            </label>
+                            <label class="form-field">
+                                <span>Limite de vitesse (KiB/s, 0 = illimitée)</span>
+                                <input id="set-speed-limit" type="number" min="0" value="0" />
+                            </label>
+                            <label class="form-field" for="set-max-retries">
+                                <span>Reprises auto erreur réseau (0–5)</span>
+                                <input id="set-max-retries" type="number" min="0" max="5" value="2" />
+                            </label>
+                            <div class="form-field" style="grid-column:1/-1;">
+                                <span>Gestion des doublons</span>
+                                <div class="pill-selector" data-target="set-duplicate">
+                                    <button type="button" class="pill-opt" data-val="rename" aria-checked="true">Renommer</button>
+                                    <button type="button" class="pill-opt" data-val="skip" aria-checked="false">Ignorer</button>
+                                    <button type="button" class="pill-opt" data-val="overwrite" aria-checked="false">Écraser</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="check-grid">
-                        <label class="check-field"><input id="set-embed-thumb" type="checkbox" checked /><span>Intégrer la miniature</span></label>
-                        <label class="check-field"><input id="set-embed-meta" type="checkbox" checked /><span>Intégrer les métadonnées</span></label>
-                        <label class="check-field"><input id="set-embed-chapters" type="checkbox" checked /><span>Intégrer les chapitres</span></label>
-                        <label class="check-field"><input id="set-split-chapters" type="checkbox" /><span>Découper par chapitre</span></label>
-                        <label class="check-field"><input id="set-write-desc" type="checkbox" /><span>Écrire la description (.description)</span></label>
-                        <label class="check-field"><input id="set-sponsorblock" type="checkbox" /><span>Supprimer segments SponsorBlock</span></label>
-                        <label class="check-field"><input id="set-org-channel" type="checkbox" /><span>Classer par sous-dossier de chaîne</span></label>
-                        <!--V4_SETTINGS-->
+                    <div class="settings-card">
+                        <div class="check-grid">
+                            <label class="check-field"><input id="set-embed-thumb" type="checkbox" /><span>Intégrer la miniature</span></label>
+                            <label class="check-field"><input id="set-embed-meta" type="checkbox" /><span>Intégrer les métadonnées</span></label>
+                            <label class="check-field"><input id="set-embed-chapters" type="checkbox" /><span>Intégrer les chapitres</span></label>
+                            <label class="check-field"><input id="set-split-chapters" type="checkbox" /><span>Découper par chapitre</span></label>
+                            <label class="check-field"><input id="set-write-desc" type="checkbox" /><span>Écrire la description (.description)</span></label>
+                            <label class="check-field"><input id="set-sponsorblock" type="checkbox" /><span>Supprimer SponsorBlock</span></label>
+                            <label class="check-field"><input id="set-org-channel" type="checkbox" /><span>Classer par chaîne</span></label>
+                            <!--V4_SETTINGS-->
+                        </div>
+                        <!--V4_DOMAIN_PROFILES-->
                     </div>
                 </div>
 
@@ -922,63 +884,67 @@ const SETTINGS_MODAL_HTML: &str = r##"    <!-- Modal 4: Settings Window (4 Tabs)
                 <div class="tab-pane" data-pane="network" hidden>
                     <input type="hidden" id="set-ip-version" value="auto" />
                     <input type="hidden" id="set-cookies-browser" value="none" />
-                    <div class="form-grid">
-                        <label class="form-field">
-                            <span>Proxy (HTTP / HTTPS / SOCKS5)</span>
-                            <div class="input-row">
-                                <input id="set-proxy" type="text" placeholder="socks5://127.0.0.1:1080" />
-                                <button id="btn-test-proxy" type="button" class="btn" title="Tester la latence vers YouTube via ce proxy">🔌 Tester</button>
+                    <div class="settings-card">
+                        <div class="form-grid">
+                            <label class="form-field">
+                                <span>Proxy (HTTP / HTTPS / SOCKS5)</span>
+                                <div class="input-row">
+                                    <input id="set-proxy" type="text" placeholder="socks5://127.0.0.1:1080" />
+                                    <button id="btn-test-proxy" type="button" class="btn" title="Tester la latence vers YouTube via ce proxy">Tester</button>
+                                </div>
+                            </label>
+                            <label class="form-field">
+                                <span>Domaines via proxy (vide = tous)</span>
+                                <input id="set-proxy-domains" type="text" placeholder="youtube.com, vimeo.com" />
+                            </label>
+                            <div class="form-field">
+                                <span>Protocole IP</span>
+                                <div class="pill-selector" data-target="set-ip-version">
+                                    <button type="button" class="pill-opt" data-val="auto" aria-checked="true">Auto</button>
+                                    <button type="button" class="pill-opt" data-val="ipv4_only" aria-checked="false">IPv4</button>
+                                    <button type="button" class="pill-opt" data-val="ipv6_only" aria-checked="false">IPv6</button>
+                                </div>
                             </div>
-                        </label>
-                        <label class="form-field">
-                            <span>Domaines via proxy (virgules, vide = tous)</span>
-                            <input id="set-proxy-domains" type="text" placeholder="youtube.com, vimeo.com" />
-                        </label>
+                            <label class="form-field">
+                                <span>Pays géo-contournement (ISO)</span>
+                                <input id="set-geo-country" type="text" placeholder="FR, US, JP..." />
+                            </label>
+                            <label class="form-field">
+                                <span>IP source locale</span>
+                                <input id="set-source-addr" type="text" placeholder="0.0.0.0" />
+                            </label>
+                            <label class="form-field">
+                                <span>User-Agent personnalisé</span>
+                                <input id="set-user-agent" type="text" placeholder="Mozilla/5.0 ..." />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="settings-card">
                         <div class="form-field">
-                            <span>Protocole IP</span>
-                            <div class="pill-selector" data-target="set-ip-version">
-                                <button type="button" class="pill-opt" data-val="auto" aria-checked="true">Auto</button>
-                                <button type="button" class="pill-opt" data-val="ipv4_only" aria-checked="false">IPv4</button>
-                                <button type="button" class="pill-opt" data-val="ipv6_only" aria-checked="false">IPv6</button>
+                            <span>Cookies du navigateur</span>
+                            <div class="pill-selector" data-target="set-cookies-browser">
+                                <button type="button" class="pill-opt" data-val="none" aria-checked="true">Aucun</button>
+                                <button type="button" class="pill-opt android-hide" data-val="internalwebview" aria-checked="false">Intégré</button>
+                                <button type="button" class="pill-opt android-hide" data-val="firefox" aria-checked="false">Firefox</button>
+                                <button type="button" class="pill-opt android-hide" data-val="chrome" aria-checked="false">Chrome</button>
+                                <button type="button" class="pill-opt android-hide" data-val="brave" aria-checked="false">Brave</button>
+                                <button type="button" class="pill-opt android-hide" data-val="chromium" aria-checked="false">Chromium</button>
                             </div>
                         </div>
                         <label class="form-field">
-                            <span>Pays géo-contournement (ISO 2 lettres)</span>
-                            <input id="set-geo-country" type="text" placeholder="FR, US, JP..." />
-                        </label>
-                        <label class="form-field">
-                            <span>IP source locale (interface)</span>
-                            <input id="set-source-addr" type="text" placeholder="0.0.0.0" />
-                        </label>
-                        <label class="form-field">
-                            <span>User-Agent personnalisé</span>
-                            <input id="set-user-agent" type="text" placeholder="Mozilla/5.0 ..." />
+                            <span>Fichier cookies Netscape (.txt)</span>
+                            <div class="input-row">
+                                <input id="set-custom-cookies" type="text" placeholder="/chemin/vers/cookies.txt" />
+                                <button id="btn-browse-cookies" type="button" class="btn">Parcourir</button>
+                            </div>
                         </label>
                     </div>
-                    <div class="form-field">
-                        <span>Cookies du navigateur</span>
-                        <div class="pill-selector" data-target="set-cookies-browser">
-                            <button type="button" class="pill-opt" data-val="none" aria-checked="true">Aucun</button>
-                            <button type="button" class="pill-opt android-hide" data-val="internalwebview" aria-checked="false">Intégré</button>
-                            <button type="button" class="pill-opt android-hide" data-val="firefox" aria-checked="false">Firefox</button>
-                            <button type="button" class="pill-opt android-hide" data-val="chrome" aria-checked="false">Chrome</button>
-                            <button type="button" class="pill-opt android-hide" data-val="brave" aria-checked="false">Brave</button>
-                            <button type="button" class="pill-opt android-hide" data-val="chromium" aria-checked="false">Chromium</button>
-                        </div>
-                    </div>
-                    <label class="form-field">
-                        <span>Fichier cookies Netscape personnalisé (.txt)</span>
-                        <div class="input-row">
-                            <input id="set-custom-cookies" type="text" placeholder="/chemin/vers/cookies.txt" />
-                            <button id="btn-browse-cookies" type="button" class="btn">Parcourir…</button>
-                        </div>
-                    </label>
                 </div>
 
                 <!-- Tab 4: Advanced & Scheduler -->
                 <div class="tab-pane" data-pane="advanced" hidden>
-                    <div class="sub-form-card">
-                        <label class="check-field"><input id="set-sched-enabled" type="checkbox" /><span>🌙 Activer le planificateur nocturne (télécharger uniquement dans la plage horaire)</span></label>
+                    <div class="settings-card">
+                        <label class="check-field"><input id="set-sched-enabled" type="checkbox" /><span>Planificateur nocturne (télécharger uniquement dans la plage horaire)</span></label>
                         <div class="form-grid">
                             <label class="form-field">
                                 <span>Heure de début (0–23h)</span>
@@ -990,47 +956,48 @@ const SETTINGS_MODAL_HTML: &str = r##"    <!-- Modal 4: Settings Window (4 Tabs)
                             </label>
                         </div>
                     </div>
-                    <div class="form-grid">
+                    <div class="settings-card">
+                        <div class="form-grid">
+                            <label class="form-field">
+                                <span>Intervalle abonnements (min)</span>
+                                <input id="set-sub-interval" type="number" min="5" value="60" />
+                            </label>
+                            <label class="form-field">
+                                <span>Max vidéos abonnements</span>
+                                <input id="set-sub-max" type="number" min="1" value="10" />
+                            </label>
+                            <label class="form-field">
+                                <span>Binaire yt-dlp personnalisé</span>
+                                <div class="input-row">
+                                    <input id="set-ytdlp-path" type="text" placeholder="Auto (géré ou système)" />
+                                    <button id="btn-browse-ytdlp" type="button" class="btn">…</button>
+                                </div>
+                            </label>
+                            <label class="form-field">
+                                <span>Binaire ffmpeg personnalisé</span>
+                                <div class="input-row">
+                                    <input id="set-ffmpeg-path" type="text" placeholder="Auto (PATH système)" />
+                                    <button id="btn-browse-ffmpeg" type="button" class="btn">…</button>
+                                </div>
+                            </label>
+                        </div>
                         <label class="form-field">
-                            <span>Intervalle défaut abonnements (min)</span>
-                            <input id="set-sub-interval" type="number" min="5" value="60" />
+                            <span>Arguments yt-dlp personnalisés</span>
+                            <textarea id="set-custom-args" rows="2" class="mono-textarea" placeholder="--retries 10 --sleep-interval 2"></textarea>
                         </label>
-                        <label class="form-field">
-                            <span>Max vidéos défaut abonnements</span>
-                            <input id="set-sub-max" type="number" min="1" value="10" />
-                        </label>
-                        <label class="form-field">
-                            <span>Binaire yt-dlp personnalisé</span>
-                            <div class="input-row">
-                                <input id="set-ytdlp-path" type="text" placeholder="Auto (géré ou système)" />
-                                <button id="btn-browse-ytdlp" type="button" class="btn">…</button>
-                            </div>
-                        </label>
-                        <label class="form-field">
-                            <span>Binaire ffmpeg personnalisé</span>
-                            <div class="input-row">
-                                <input id="set-ffmpeg-path" type="text" placeholder="Auto (PATH système)" />
-                                <button id="btn-browse-ffmpeg" type="button" class="btn">…</button>
-                            </div>
-                        </label>
-                    </div>
-                    <label class="form-field">
-                        <span>Arguments yt-dlp personnalisés (séparés par espace ou ligne)</span>
-                        <textarea id="set-custom-args" rows="2" style="background:var(--bg-input);color:var(--text-main);border:1px solid var(--border);border-radius:6px;padding:8px;font-family:monospace;" placeholder="--retries 10 --sleep-interval 2"></textarea>
-                    </label>
-                    <div class="check-grid">
-                        <label class="check-field"><input id="set-use-sys-ytdlp" type="checkbox" /><span>Utiliser yt-dlp du système</span></label>
-                        <label class="check-field"><input id="set-auto-update" type="checkbox" checked /><span>Mise à jour auto de yt-dlp</span></label>
+                        <div class="check-grid">
+                            <label class="check-field"><input id="set-use-sys-ytdlp" type="checkbox" /><span>Utiliser yt-dlp du système</span></label>
+                            <label class="check-field"><input id="set-auto-update" type="checkbox" checked /><span>Mise à jour auto de yt-dlp</span></label>
+                        </div>
                     </div>
                 </div>
-
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button id="btn-update-ytdlp" type="button" class="btn">🔄 Mettre à jour yt-dlp</button>
-                        <button id="btn-open-logs-from-set" type="button" class="btn">🖥 Voir Logs</button>
-                    </div>
-                    <button id="btn-save-settings" type="button" class="btn btn-primary">💾 Enregistrer</button>
+            </div>
+            <div class="modal-footer-bar">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button id="btn-update-ytdlp" type="button" class="btn">Mettre à jour yt-dlp</button>
+                    <button id="btn-open-logs-from-set" type="button" class="btn">Voir les logs</button>
                 </div>
+                <button id="btn-save-settings" type="button" class="btn btn-primary">Enregistrer</button>
             </div>
         </div>
     </div>"##;
@@ -1797,26 +1764,64 @@ const CLIENT_JS: &str = r##"
             return req;
         }
 
-        // Toolbar, Menubar & Queue Bar actions
+        // Toolbar, Menus & Popovers
+        function setupPopover(btnId, popId) {
+            const btn = document.getElementById(btnId);
+            const pop = document.getElementById(popId);
+            if (!btn || !pop) return;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const willOpen = pop.hidden;
+                document.querySelectorAll('.pop-menu').forEach(p => { p.hidden = true; });
+                pop.hidden = !willOpen;
+                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+            pop.addEventListener('click', (e) => {
+                if (e.target.closest('button.pop-item')) {
+                    pop.hidden = true;
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+        setupPopover('btn-more-menu', 'more-menu-pop');
+        setupPopover('btn-queue-menu', 'queue-menu-pop');
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.pop-menu').forEach(p => { p.hidden = true; });
+        });
+
+        function syncSmartBarVisibility() {
+            const smartBtn = document.getElementById('btn-smart');
+            const smartBar = document.getElementById('smart-inline-bar');
+            if (smartBtn && smartBar) {
+                smartBar.hidden = smartBtn.getAttribute('aria-pressed') !== 'true';
+            }
+        }
+        syncSmartBarVisibility();
+
         document.getElementById('btn-paste').addEventListener('click', () => openPasteDialog('', false));
-        document.getElementById('menu-edit').addEventListener('click', () => openPasteDialog('', false));
         document.getElementById('btn-close-dlg').addEventListener('click', () => { modalDl.hidden = true; });
-        document.getElementById('btn-bulk').addEventListener('click', () => { modalBulk.hidden = false; });
-        document.getElementById('menu-file').addEventListener('click', () => { modalBulk.hidden = false; });
+        document.getElementById('btn-bulk')?.addEventListener('click', () => { modalBulk.hidden = false; });
+        document.getElementById('menu-file')?.addEventListener('click', () => { modalBulk.hidden = false; });
         document.getElementById('btn-close-bulk').addEventListener('click', () => { modalBulk.hidden = true; });
-        document.getElementById('btn-subscriptions').addEventListener('click', openSubsModal);
-        document.getElementById('menu-subs').addEventListener('click', openSubsModal);
-        document.getElementById('tab-open-subs').addEventListener('click', openSubsModal);
+        document.getElementById('btn-subscriptions')?.addEventListener('click', openSubsModal);
         document.getElementById('btn-close-subs').addEventListener('click', () => { modalSubs.hidden = true; });
         document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
         document.getElementById('btn-close-settings').addEventListener('click', () => { modalSet.hidden = true; });
-        document.getElementById('menu-logs').addEventListener('click', openLogsModal);
+        document.getElementById('menu-logs')?.addEventListener('click', openLogsModal);
         document.getElementById('btn-close-logs').addEventListener('click', () => { modalLogs.hidden = true; });
         document.getElementById('btn-open-logs-from-set').addEventListener('click', () => { modalSet.hidden = true; openLogsModal(); });
+        document.getElementById('menu-tools')?.addEventListener('click', () => {
+            const mt = document.getElementById('modal-tools');
+            if (mt) mt.hidden = false;
+        });
+        document.getElementById('btn-close-tools')?.addEventListener('click', () => {
+            const mt = document.getElementById('modal-tools');
+            if (mt) mt.hidden = true;
+        });
 
         document.getElementById('btn-analyze-url').addEventListener('click', analyzeCurrentInputUrl);
 
-        document.getElementById('menu-help').addEventListener('click', async () => {
+        document.getElementById('menu-help')?.addEventListener('click', async () => {
             if (!invoke) return;
             try {
                 const list = await invoke('cmd_list_extractors');
@@ -1827,6 +1832,7 @@ const CLIENT_JS: &str = r##"
         document.getElementById('btn-smart').addEventListener('click', async function() {
             const cur = this.getAttribute('aria-pressed') === 'true';
             this.setAttribute('aria-pressed', (!cur).toString());
+            syncSmartBarVisibility();
             showToast(!cur ? '💡 Mode intelligent activé : chaque lien collé est téléchargé immédiatement' : 'Mode intelligent désactivé');
             if (!invoke) return;
             try {
@@ -2245,7 +2251,7 @@ const CLIENT_JS: &str = r##"
             if (chk) chk.checked = on;
             const btn = document.getElementById('btn-toggle-notifications');
             if (btn) {
-                btn.textContent = on ? '🔕 Retirer les notifications' : '🔔 Réactiver les notifications';
+                btn.textContent = on ? 'Désactiver' : 'Réactiver';
                 btn.setAttribute('aria-pressed', on ? 'false' : 'true');
             }
             const hint = document.getElementById('notifications-status-hint');
@@ -2526,6 +2532,7 @@ const CLIENT_JS: &str = r##"
                     setPillValue('quick-type', s.smart_mode.media_type || 'video');
                     setPillValue('quick-height', s.smart_mode.target_height || 1080);
                     setPillValue('quick-container', s.smart_mode.video_container || 'mp4');
+                    syncSmartBarVisibility();
                 }
                 if (s.video_output_dir) {
                     const inpOut = document.getElementById('inp-outdir');
@@ -2626,7 +2633,8 @@ const CLIENT_JS: &str = r##"
                 tab.setAttribute('aria-selected', 'true');
                 const isYt = tab.getAttribute('data-filter') === 'ytsearch';
                 document.getElementById('yt-search-panel').hidden = !isYt;
-                document.getElementById('queue-bar').hidden = isYt;
+                const qb = document.getElementById('queue-bar');
+                if (qb) qb.hidden = isYt;
                 document.getElementById('download-list').hidden = isYt;
                 if (isYt) {
                     document.getElementById('inp-yt-search').focus();
@@ -2651,8 +2659,6 @@ const CLIENT_JS: &str = r##"
                 b += `<button type="button" class="row-btn" data-action="cancel" data-id="${id}" title="Annuler" aria-label="Annuler">${ICO.stop}</button>`;
             } else if (status === 'paused' || status === 'failed' || status === 'cancelled') {
                 b += `<button type="button" class="row-btn" data-action="resume" data-id="${id}" title="Reprendre / Réessayer" aria-label="Reprendre">${ICO.resume}</button>`;
-            } else if (status === 'completed') {
-                b += `<button type="button" class="row-btn play" data-action="play" data-id="${id}" title="Lire" aria-label="Lire">${ICO.play}</button>`;
             }
             b += `<button type="button" class="row-btn" data-action="open" data-id="${id}" title="Ouvrir le dossier" aria-label="Ouvrir le dossier">${ICO.folder}</button>`;
             b += `<button type="button" class="row-btn" data-action="menu" data-id="${id}" title="Plus d'actions" aria-label="Plus d'actions">${ICO.menu}</button>`;
@@ -2700,11 +2706,14 @@ const CLIENT_JS: &str = r##"
                 : (prog.status === 'failed' ? ICO.alert
                     : (prog.status === 'paused' || prog.status === 'cancelled' ? ICO.pause
                         : (prog.status === 'queued' ? ICO.clock : ICO.download)));
+            const statusPill = prog.status === 'completed'
+                ? ''
+                : `<span class="status-pill ${stCls}">${stIco}<span>${esc(st)}</span></span>`;
             const showNotice = (prog.status === 'failed' || (prog.status === 'queued' && (prog.retry_count || 0) > 0)) && prog.error_message;
             return chips.map(c => `<span class="meta-chip">${esc(c)}</span>`).join('')
                 + prioChip
                 + retryChip
-                + `<span class="status-pill ${stCls}">${stIco}<span>${esc(st)}</span></span>`
+                + statusPill
                 + (showNotice ? `<div class="err-line">${esc(prog.error_message)}</div>` : '');
         }
 
@@ -2723,7 +2732,8 @@ const CLIENT_JS: &str = r##"
                 ? `<img src="${esc(thumbSrc)}" alt="" referrerpolicy="no-referrer" />${durBadge}<span class="thumb-play-overlay">${ICO.play}</span>`
                 : `<span class="thumb-ph">${cat === 'audio' ? ICO.music : (cat === 'subtitles' ? ICO.captions : ICO.film)}</span>${durBadge}`;
             const pct = (prog.status === 'completed' ? 100 : (prog.percent || 0)).toFixed(1);
-            const barCls = prog.status === 'failed' ? 'bar-error' : (prog.status === 'paused' ? 'bar-paused' : (prog.status === 'completed' ? 'bar-done' : ''));
+            const isIndet = prog.status === 'processing' || (prog.status === 'downloading' && !(prog.percent > 0));
+            const barCls = prog.status === 'failed' ? 'bar-error' : (prog.status === 'paused' ? 'bar-paused' : (prog.status === 'completed' ? 'bar-done' : (isIndet ? 'bar-indeterminate' : '')));
             const safeId = esc(req.id);
             return `<article class="download-card" role="listitem" data-id="${safeId}" data-status="${esc(prog.status)}" data-category="${cat}" tabindex="0">
                 <div class="thumb-box" data-action="${prog.status === 'completed' ? 'play' : 'open'}" data-id="${safeId}" title="${prog.status === 'completed' ? 'Lire' : 'Ouvrir le dossier'}">${thumb}</div>
@@ -3188,9 +3198,15 @@ const CLIENT_JS: &str = r##"
         function updateTotalSpeed() {
             const total = Object.values(speeds).reduce((a, b) => a + b, 0);
             const active = Object.keys(speeds).length;
+            const el = document.getElementById('status-speed');
+            if (!el) return;
+            if (active === 0 && total <= 0) {
+                el.style.display = 'none';
+                return;
+            }
+            el.style.display = '';
             const pfx = (I18N_DICT[currentLang] || I18N_DICT.fr).speed_prefix;
-            document.getElementById('status-speed').textContent =
-                (active ? active + ' actif(s) · ' : '') + pfx + (total > 0 ? formatBytes(total) + '/s' : '0 o/s');
+            el.textContent = (active ? active + ' actif(s) · ' : '') + pfx + formatBytes(total) + '/s';
         }
 
         if (window.matchMedia) {
@@ -3520,16 +3536,32 @@ const CLIENT_JS: &str = r##"
 
                 const item = findItem(prog.id);
                 const card = document.querySelector(`.download-card[data-id="${prog.id}"]`);
-                if (!item || !card || card.getAttribute('data-status') !== prog.status) {
+                if (!item || !card || prog.status === 'completed' || prog.status === 'failed' || prog.status === 'cancelled') {
                     if (prog.status === 'completed') showToast('✓ Téléchargement terminé');
+                    else if (prog.status === 'failed' && prog.error_message) showToast('❌ ' + prog.error_message);
                     refreshList();
                     return;
                 }
+                const prevStatus = card.getAttribute('data-status');
                 item.progress = Object.assign({}, item.progress, prog);
+                if (prevStatus !== prog.status) {
+                    card.setAttribute('data-status', prog.status);
+                    const acts = card.querySelector('.item-actions');
+                    if (acts) acts.innerHTML = actionButtons(prog.id, prog.status);
+                    updateQueueSummary();
+                }
+                const track = card.querySelector('.progress-track');
+                if (track) track.classList.remove('hide-done');
                 const fill = card.querySelector('.progress-fill');
-                if (fill) fill.style.width = (prog.percent || 0).toFixed(1) + '%';
+                if (fill) {
+                    const pctNum = Number(prog.percent || 0);
+                    const isIndet = prog.status === 'processing' || (prog.status === 'downloading' && !(pctNum > 0));
+                    fill.style.width = pctNum.toFixed(1) + '%';
+                    fill.classList.toggle('bar-paused', prog.status === 'paused');
+                    fill.classList.toggle('bar-indeterminate', isIndet);
+                }
                 const sub = card.querySelector('.js-sub');
-                if (sub) sub.innerHTML = subLine(item);
+                if (sub) sub.innerHTML = `<span class="mob-sub-text">${esc(subLine(item).replace(/<[^>]*>/g, ' ').trim())}</span><span class="desk-sub-chips">${subLine(item)}</span>`;
             });
 
             listen('app-log', (event) => {

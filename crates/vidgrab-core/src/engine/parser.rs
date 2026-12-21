@@ -120,11 +120,43 @@ pub fn parse_video_info(json_str: &str) -> CoreResult<VideoInfo> {
     })
 }
 
-/// Parses a single stdout line from `yt-dlp` into a [`DownloadProgress`] update if it matches
-/// our custom `download:{...}` JSON template.
+/// Parses a single stdout/stderr line from `yt-dlp` into a [`DownloadProgress`] update.
+/// Supports our custom `download:{...}` JSON template, `VGPROG:<pct>:<eta>` mobile events,
+/// and standard `[download] XX.X% of ... at ... ETA ...` lines.
 pub fn parse_progress_line(id: Uuid, line: &str) -> Option<DownloadProgress> {
     let trimmed = line.trim();
-    let json_part = trimmed.strip_prefix("download:")?;
+    if let Some(rest) = trimmed.strip_prefix("VGPROG:") {
+        let mut parts = rest.split(':');
+        let pct = parts.next()?.trim().parse::<f32>().ok()?;
+        let eta = parts
+            .next()
+            .and_then(|s| s.trim().parse::<i64>().ok())
+            .filter(|&e| e > 0)
+            .map(|e| e as u64);
+        return Some(DownloadProgress {
+            id,
+            status: if pct >= 100.0 {
+                DownloadStatus::Processing
+            } else {
+                DownloadStatus::Downloading
+            },
+            percent: pct.clamp(0.0, 100.0),
+            eta_seconds: eta,
+            ..Default::default()
+        });
+    }
+
+    if let Some(rest) = trimmed.strip_prefix("[download]") {
+        return parse_standard_download_line(id, rest.trim());
+    }
+
+    let json_part = if let Some(stripped) = trimmed.strip_prefix("download:") {
+        stripped
+    } else if trimmed.starts_with("{\"status\":") {
+        trimmed
+    } else {
+        return None;
+    };
 
     // yt-dlp replaces missing numeric fields with "NA" if not guarded, or 0 with our |0 filter.
     // Sanitize any bare `:NA` occurrences just in case.
@@ -178,6 +210,82 @@ pub fn parse_progress_line(id: Uuid, line: &str) -> Option<DownloadProgress> {
         error_message: None,
         retry_count: 0,
         max_retries: 0,
+    })
+}
+
+fn parse_size_to_bytes(token: &str) -> Option<u64> {
+    let clean = token.trim().trim_start_matches('~');
+    let split_idx = clean
+        .find(|c: char| !c.is_ascii_digit() && c != '.')
+        .unwrap_or(clean.len());
+    if split_idx == 0 {
+        return None;
+    }
+    let num: f64 = clean[..split_idx].parse().ok()?;
+    let unit = clean[split_idx..].trim().to_ascii_lowercase();
+    let mult = match unit.as_str() {
+        "" | "b" => 1.0,
+        "k" | "kb" | "kib" => 1024.0,
+        "m" | "mb" | "mib" => 1024.0 * 1024.0,
+        "g" | "gb" | "gib" => 1024.0 * 1024.0 * 1024.0,
+        _ => return None,
+    };
+    Some((num * mult).max(0.0) as u64)
+}
+
+fn parse_eta_hms(token: &str) -> Option<u64> {
+    let mut total = 0u64;
+    for part in token.trim().split(':') {
+        let v: u64 = part.parse().ok()?;
+        total = total.saturating_mul(60).saturating_add(v);
+    }
+    Some(total)
+}
+
+fn parse_standard_download_line(id: Uuid, body: &str) -> Option<DownloadProgress> {
+    let pct_idx = body.find('%')?;
+    let pct_str = body[..pct_idx].split_whitespace().last()?;
+    let percent = pct_str.parse::<f32>().ok()?.clamp(0.0, 100.0);
+
+    let tokens: Vec<&str> = body.split_whitespace().collect();
+    let mut total_bytes = None;
+    let mut speed_bps = None;
+    let mut eta_seconds = None;
+
+    for (i, tok) in tokens.iter().enumerate() {
+        if *tok == "of" {
+            if let Some(next) = tokens.get(i + 1) {
+                total_bytes = parse_size_to_bytes(next);
+            }
+        } else if *tok == "at" {
+            if let Some(next) = tokens.get(i + 1) {
+                let speed_tok = next.trim_end_matches("/s");
+                speed_bps = parse_size_to_bytes(speed_tok).map(|b| b as f64);
+            }
+        } else if *tok == "ETA" {
+            if let Some(next) = tokens.get(i + 1) {
+                eta_seconds = parse_eta_hms(next);
+            }
+        }
+    }
+
+    let downloaded_bytes = total_bytes
+        .map(|tot| ((tot as f64) * (percent as f64 / 100.0)) as u64)
+        .unwrap_or(0);
+
+    Some(DownloadProgress {
+        id,
+        status: if percent >= 100.0 {
+            DownloadStatus::Processing
+        } else {
+            DownloadStatus::Downloading
+        },
+        downloaded_bytes,
+        total_bytes,
+        speed_bps,
+        eta_seconds,
+        percent,
+        ..Default::default()
     })
 }
 
@@ -289,4 +397,38 @@ fn strip_subtitle_markup(input: &str) -> String {
         }
     }
     out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_parse_vgprog_and_standard_download_lines() {
+        let id = Uuid::new_v4();
+        let p1 = parse_progress_line(id, "VGPROG:42.5:18").expect("vgprog");
+        assert!((p1.percent - 42.5).abs() < 0.01);
+        assert_eq!(p1.eta_seconds, Some(18));
+        assert_eq!(p1.status, DownloadStatus::Downloading);
+
+        let p2 = parse_progress_line(
+            id,
+            "[download]  65.0% of ~100.00MiB at  5.00MiB/s ETA 00:12",
+        )
+        .expect("standard download");
+        assert!((p2.percent - 65.0).abs() < 0.01);
+        assert!(p2.total_bytes.is_some());
+        assert!(p2.speed_bps.is_some());
+        assert_eq!(p2.eta_seconds, Some(12));
+
+        let p3 = parse_progress_line(
+            id,
+            r#"{"status":"downloading","downloaded_bytes":130048,"total_bytes":223779,"total_bytes_estimate":0,"speed":6109552.49,"eta":1,"fragment_index":0,"fragment_count":0,"filename":"/tmp/test.mp4"}"#,
+        )
+        .expect("raw yt-dlp json");
+        assert_eq!(p3.downloaded_bytes, 130048);
+        assert_eq!(p3.total_bytes, Some(223779));
+        assert!(p3.percent > 58.0 && p3.percent < 59.0);
+        assert_eq!(p3.eta_seconds, Some(1));
+    }
 }
