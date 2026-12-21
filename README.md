@@ -1,4 +1,4 @@
-# 4k free video dowloader (`vidgrab` & `vidgrab-cli`)
+# 4k free video dowloader
 
 Site officiel : **[fazerdino1.github.io/4k-free-video-dowloader-](https://fazerdino1.github.io/4k-free-video-dowloader-/)** • Dépôt : [Fazerdino1/4k-free-video-dowloader-](https://github.com/Fazerdino1/4k-free-video-dowloader-) • Licence : **[GPL-3.0-or-later](LICENSE)**
 
@@ -6,24 +6,23 @@ Application **open source**, écrite **100 % en Rust** (Tauri 2 + WebView2 / Web
 
 ## Téléchargements précompilés (`v0.5.1`)
 
-Tous les binaires et paquets précompilés sont distribués exclusivement via la [**Release GitHub `v0.3.0`**](https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.3.0) (accompagnés du fichier `SHA256SUMS.txt` ; le dépôt Git ne contient que les sources) :
+Tous les binaires et paquets précompilés sont distribués exclusivement via la [**Release GitHub `v0.5.1`**](https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.5.1) (accompagnés du fichier `SHA256SUMS.txt` ; le dépôt Git ne contient que les sources) :
 
 | Plateforme / Format | Usage cible | Fichier |
 |---|---|---|
-| **Windows Installateur permanent (x64)** | Installe dans `C:\Program Files\4k free video dowloader` (`4k free video dowloader.exe` + `WebView2Loader.dll` + `vidgrab-cli.exe` + `uninstall.exe` + raccourcis) | `4k-free-video-dowloader_0.3.0_setup_x64.exe` |
-| **Windows Archive portable** | Archive portable prête à l'emploi (`4k free video dowloader.exe` + `vidgrab-cli.exe` + `WebView2Loader.dll` + `LICENSE`) | `4k free video dowloader_0.3.0_windows_x64.zip` |
-| **Windows GUI / CLI (x64)** | Exécutables Windows individuels | `4k free video dowloader.exe` / `vidgrab-cli.exe` |
-| **Android APK (arm64-v8a)** | Smartphone / tablette Android 7.0+ (`youtubedl-android 0.18.1` + `FFmpeg` embarqués + menu Partager) | `4k-free-video-dowloader_0.3.0_android_arm64.apk` |
-| **AppImage** (universel Linux) | Toute distribution Linux (`chmod +x`) | `4k free video dowloader_0.3.0_amd64.AppImage` |
-| **RPM** | Fedora, Nobara, RHEL, AlmaLinux, Rocky, openSUSE | `4k free video dowloader-0.3.0-1.x86_64.rpm` |
-| **DEB** | Ubuntu, Linux Mint, Debian, Pop!_OS, Kali, Parrot, Zorin | `4k free video dowloader_0.3.0_amd64.deb` |
-| **GUI Linux (x86_64)** | Exécutable Desktop Rust/WebKitGTK | `vidgrab` |
-| **CLI Headless (x86_64)** | Serveurs, Raspberry Pi / SSH / conteneurs sans GTK | `vidgrab-cli` |
+| **Windows Archive portable (x64)** | Archive portable prête à l'emploi (`4k free video dowloader.exe` + `4k-free-video-dowloader-cli.exe` + `WebView2Loader.dll` + `LICENSE`) | `4k free video dowloader_0.5.1_windows_x64.zip` |
+| **Windows GUI / CLI (x64)** | Exécutables Windows individuels | `4k free video dowloader.exe` / `4k-free-video-dowloader-cli.exe` |
+| **Android APK (arm64-v8a)** | Smartphone / tablette Android 7.0+ (`youtubedl-android 0.18.1` + `FFmpeg` embarqués + menu Partager) | `4k-free-video-dowloader_0.5.1_android_arm64.apk` |
+| **AppImage** (universel Linux) | Toute distribution Linux (`chmod +x`) | `4k free video dowloader_0.5.1_amd64.AppImage` |
+| **RPM** | Fedora, Nobara, RHEL, AlmaLinux, Rocky, openSUSE | `4k free video dowloader-0.5.1-1.x86_64.rpm` |
+| **DEB** | Ubuntu, Linux Mint, Debian, Pop!_OS, Kali, Parrot, Zorin | `4k free video dowloader_0.5.1_amd64.deb` |
+| **GUI Linux (x86_64)** | Exécutable Desktop Rust/WebKitGTK | `4k-free-video-dowloader` |
+| **CLI Headless (x86_64)** | Serveurs, Raspberry Pi / SSH / conteneurs sans GTK | `4k-free-video-dowloader-cli` |
 
 - **Gratuit et sans limite artificielle** : aucun verrou payant, téléchargements simultanés illimités, abonnements automatiques, pistes doublées, découpe temporelle (`--download-sections` / FFmpeg), miniatures et sous-titres complets.
 - **Universalité Linux native** :
   - Détection automatique de l'architecture (`x86_64`, `aarch64`, `armv7l`), de la `libc` (`glibc` / Alpine `musl`), du gestionnaire d'init (`systemd`, `OpenRC`, `runit`, `s6`, `SysVinit`), de l'affichage (`Wayland`, `XWayland`, `X11`, `Headless`), des pilotes NVIDIA, et des environnements **Flatpak / Snap / AppImage / rpm-ostree / NixOS / Qubes OS / Tails Tor**.
-  - Binaire **`vidgrab-cli`** sans aucune dépendance GTK/WebKitGTK pour serveurs (**Ubuntu Server, Debian, RHEL, Alma, Rocky, Alpine, Raspberry Pi OS Lite, Docker**).
+  - Binaire **`4k-free-video-dowloader-cli`** sans aucune dépendance GTK/WebKitGTK pour serveurs (**Ubuntu Server, Debian, RHEL, Alma, Rocky, Alpine, Raspberry Pi OS Lite, Docker**).
 - **Respect du DRM** : détecte les flux protégés par Widevine/PlayReady (Netflix, Disney+, Prime Video, Spotify, etc.) et affiche un message explicite sans tenter de contournement.
 
 ---
@@ -39,7 +38,7 @@ Un script universel détecte automatiquement votre distribution, son architectur
 # Installation Desktop complète
 ./packaging/install-linux.sh
 
-# Mode serveur / headless (binaire vidgrab-cli uniquement)
+# Mode serveur / headless (binaire 4k-free-video-dowloader-cli uniquement)
 ./packaging/install-linux.sh --cli-only
 ```
 
@@ -49,21 +48,21 @@ Consultez la matrice complète dans [docs/LINUX_COMPATIBILITY.md](docs/LINUX_COM
 
 ## Utilisation en ligne de commande (Desktop & Serveur Headless)
 
-Les commandes CLI fonctionnent autant avec `vidgrab-cli` (zéro GTK) qu'avec `vidgrab` avant l'initialisation graphique :
+Les commandes CLI fonctionnent autant avec `4k-free-video-dowloader-cli` (zéro GTK) qu'avec `4k-free-video-dowloader` avant l'initialisation graphique :
 
 ```bash
 # Vérifier la détection Linux, architecture, libc, proxy Tor, yt-dlp et ffmpeg
-vidgrab-cli diag
+4k-free-video-dowloader-cli diag
 
 # Installer ou mettre à jour yt-dlp selon votre architecture / libc
-vidgrab-cli update
+4k-free-video-dowloader-cli update
 
 # Télécharger une vidéo 1080p ou extraire en MP3 / FLAC
-vidgrab-cli download "https://www.youtube.com/watch?v=..." -q 1080 -o ~/Videos
-vidgrab-cli download "https://www.youtube.com/watch?v=..." --audio flac --start 00:30 --end 02:00
+4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=..." -q 1080 -o ~/Videos
+4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=..." --audio flac --start 00:30 --end 02:00
 
 # Boîte à outils FFmpeg locale (remux / mp3 / flac / h264 / trim)
-vidgrab-cli ffmpeg trim ./video.mkv --start 01:00 --end 02:30
+4k-free-video-dowloader-cli ffmpeg trim ./video.mkv --start 01:00 --end 02:30
 ```
 
 ---
@@ -110,6 +109,12 @@ vidgrab/
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test --workspace
+```
+
+### Compilation tout-en-un (Linux, Windows x64 & Android APK)
+
+```bash
+./build-all.sh
 ```
 
 ### Construction des paquets `.deb`, `.rpm` et `.AppImage` (Tauri)
