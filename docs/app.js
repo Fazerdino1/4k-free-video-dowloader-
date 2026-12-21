@@ -207,8 +207,45 @@
     });
   }
 
+  function initSpotlightCards() {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const cards = document.querySelectorAll(".hero-visual-card, .cap-card, .os-card, .pipeline-step");
+    for (const card of cards) {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      }, { passive: true });
+    }
+  }
+
+  function initScrollRevealFallback() {
+    if (CSS.supports("(animation-timeline: view()) and (animation-range: entry)")) return;
+    if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const targets = document.querySelectorAll(".reveal-card");
+    if (!targets.length) return;
+    for (const el of targets) el.classList.add("reveal-fallback");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+    );
+    for (const el of targets) observer.observe(el);
+  }
+
   initDownloadDetector();
   initResponsiveNavbar();
   initShowcaseTabs();
   initCliExplorer();
+  initSpotlightCards();
+  initScrollRevealFallback();
 })();

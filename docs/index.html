@@ -194,7 +194,7 @@
             </div>
 
             <div id="hero-download-meta" class="hero-meta-line">
-              Windows 10/11 Installateur .exe (Program Files) • Android 7.0+ APK (arm64-v8a) • Ubuntu/Debian (.deb) • Fedora/RHEL (.rpm) • AppImage
+              Windows 10/11 x64 (.zip / .exe) • Android 7.0+ APK (arm64-v8a) • Ubuntu/Debian (.deb) • Fedora/RHEL (.rpm) • AppImage
             </div>
           </div>
 
@@ -420,6 +420,56 @@ Affichage    : Wayland / X11 / WebView2 / Headless
       </div>
     </section>
 
+    <!-- ==================== KPI STRIP & WORKFLOW 3 ÉTAPES ==================== -->
+    <section id="workflow" class="section" aria-label="Performance et fonctionnement">
+      <div class="container">
+        <div class="kpi-strip">
+          <div class="kpi-card reveal-card">
+            <div class="kpi-value">5,8×</div>
+            <div class="kpi-label">Plus rapide sur 1080p (chunks HTTP 10 Mo)</div>
+          </div>
+          <div class="kpi-card reveal-card">
+            <div class="kpi-value">8K HDR</div>
+            <div class="kpi-label">MP4 / MKV · H.264, VP9, AV1, 60 fps</div>
+          </div>
+          <div class="kpi-card reveal-card">
+            <div class="kpi-value">100 % Rust</div>
+            <div class="kpi-label">Binaire natif Tauri 2 · zéro Electron</div>
+          </div>
+          <div class="kpi-card reveal-card">
+            <div class="kpi-value">3 OS</div>
+            <div class="kpi-label">Linux, Windows x64 &amp; Android APK</div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-block-start: 3.5rem;">
+          <h2>Comment ça marche, en 3 étapes</h2>
+          <p>Pipeline pensé pour la vitesse maximale sans sacrifier la qualité ni la reprise.</p>
+        </div>
+
+        <div class="pipeline-steps">
+          <article class="pipeline-step reveal-card">
+            <span class="step-num-badge" aria-hidden="true">1</span>
+            <h3>Collez ou partagez un lien</h3>
+            <p>Ctrl+V sur PC, glisser-déposer ou menu Partager depuis YouTube sur Android.</p>
+            <span class="step-chip">Smart Mode 1-clic</span>
+          </article>
+          <article class="pipeline-step reveal-card">
+            <span class="step-num-badge" aria-hidden="true">2</span>
+            <h3>Extraction &amp; chunks parallèles</h3>
+            <p>Démarrage immédiat sans blocage, contournement du bridage par tranches de 10 Mo.</p>
+            <span class="step-chip">--http-chunk-size 10M</span>
+          </article>
+          <article class="pipeline-step reveal-card">
+            <span class="step-num-badge" aria-hidden="true">3</span>
+            <h3>Assemblage FFmpeg ultra-rapide</h3>
+            <p>Muxing natif MP4/M4A sans ré-encodage inutile et indexation immédiate dans la galerie.</p>
+            <span class="step-chip">Progression temps réel</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== BENTO CAPACITÉS (Grille 6 cols symétrique) ==================== -->
     <section id="capacites" class="section section-alt">
       <div class="container">
@@ -429,7 +479,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
         </div>
 
         <div class="bento-capabilities">
-          <article class="cap-card col-4">
+          <article class="cap-card reveal-card col-4">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
               Moteur Vidéo &amp; Playlists
@@ -448,7 +498,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-2">
+          <article class="cap-card reveal-card col-2">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
               Audio &amp; Doublage
@@ -462,7 +512,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-2">
+          <article class="cap-card reveal-card col-2">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
               Sous-titres &amp; Chapitres
@@ -476,7 +526,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-4">
+          <article class="cap-card reveal-card col-4">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M6 8v8M18 8v8M3 11v2M21 11v2"/></svg>
               Traitement Audio IA (Demucs) &amp; FFmpeg
@@ -494,7 +544,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-3">
+          <article class="cap-card reveal-card col-3">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
               Mode Intelligent &amp; Suivi
@@ -508,7 +558,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-3">
+          <article class="cap-card reveal-card col-3">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5z"/></svg>
               Réseau, Confidentialité &amp; Respect DRM
@@ -523,7 +573,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-3">
+          <article class="cap-card reveal-card col-3">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
               Application Android (APK)
@@ -537,7 +587,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             </div>
           </article>
 
-          <article class="cap-card col-3">
+          <article class="cap-card reveal-card col-3">
             <span class="cap-badge">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
               Partage Android &amp; Galerie
@@ -580,6 +630,54 @@ Affichage    : Wayland / X11 / WebView2 / Headless
       </div>
     </section>
 
+    <!-- ==================== COMPARATIF RAPIDE ==================== -->
+    <section id="comparatif" class="section" aria-label="Comparatif rapide">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pourquoi choisir la v0.5.1</h2>
+          <p>L'essentiel en un coup d'œil face aux téléchargeurs propriétaires habituels.</p>
+        </div>
+        <div class="compare-card reveal-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Critère</th>
+                <th class="col-ours">4k free video dowloader v0.5.1</th>
+                <th>Téléchargeurs classiques</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gratuit, sans pub ni paywall</td>
+                <td class="col-ours"><span class="badge-yes">✓ Illimité</span></td>
+                <td><span class="badge-no">Limites quotidiennes / pub</span></td>
+              </tr>
+              <tr>
+                <td>Qualité 4K &amp; 8K HDR 60 fps</td>
+                <td class="col-ours"><span class="badge-yes">✓ MP4 &amp; MKV</span></td>
+                <td><span class="badge-no">Souvent payant</span></td>
+              </tr>
+              <tr>
+                <td>Vitesse (chunks 10 Mo + BufWriter)</td>
+                <td class="col-ours"><span class="badge-yes">✓ 5,8× mesuré</span></td>
+                <td><span class="badge-no">Flux unique bridé</span></td>
+              </tr>
+              <tr>
+                <td>Windows, Linux, Android &amp; CLI</td>
+                <td class="col-ours"><span class="badge-yes">✓ Multi-plateforme</span></td>
+                <td><span class="badge-no">1 ou 2 OS maximum</span></td>
+              </tr>
+              <tr>
+                <td>Code source vérifiable (GPL-3.0)</td>
+                <td class="col-ours"><span class="badge-yes">✓ Open Source + SHA-256</span></td>
+                <td><span class="badge-no">Fermé</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TÉLÉCHARGEMENTS ==================== -->
     <section id="telechargement" class="section section-alt">
       <div class="container">
@@ -589,7 +687,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
         </div>
 
         <div class="os-grid">
-          <article class="os-card highlighted">
+          <article class="os-card highlighted reveal-card">
             <div>
               <div class="os-head">
                 <div class="os-title-wrap">
@@ -598,14 +696,14 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">x86_64</span>
               </div>
-              <p>Installateur permanent (<code>9,1 Mo</code>) qui copie automatiquement <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code> et <code>4k-free-video-dowloader-cli.exe</code> dans <code>C:\Program Files\4k free video dowloader</code> avec raccourcis Menu Démarrer &amp; Bureau.</p>
+              <p>Archive portable (<code>9,1 Mo</code>) prête à l'emploi contenant <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code> et <code>4k-free-video-dowloader-cli.exe</code> — sans installation requise.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Installateur .exe (9,1 Mo)</a>
-                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Archive .zip</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Archive .zip (9,1 Mo)</a>
+                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader.exe">Exécutable .exe</a>
               </div>
-              <code class="os-cmd">Installe l'application + WebView2Loader.dll dans Program Files</code>
+              <code class="os-cmd">Décompressez le .zip et lancez 4k free video dowloader.exe</code>
             </div>
           </article>
 
