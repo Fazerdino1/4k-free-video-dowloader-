@@ -37,15 +37,15 @@
       {
         "@type": "SoftwareApplication",
         "name": "4k free video dowloader",
-        "alternateName": ["4K Free Video Downloader", "vidgrab", "vidgrab-cli"],
+        "alternateName": ["4K Free Video Downloader", "vidgrab", "4k-free-video-dowloader-cli"],
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11, Linux (Ubuntu, Debian, Mint, Fedora, Arch, Alpine), Android 7.0+ (arm64-v8a)",
-        "softwareVersion": "0.3.0",
+        "softwareVersion": "0.5.1",
         "datePublished": "2026-11-12",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": true,
         "url": "https://fazerdino1.github.io/4k-free-video-dowloader-/",
-        "downloadUrl": "https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.3.0",
+        "downloadUrl": "https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.5.1",
         "image": "https://fazerdino1.github.io/4k-free-video-dowloader-/assets/logo.png",
         "description": "Téléchargeur vidéo et audio open source écrit en Rust (Tauri 2 + yt-dlp + FFmpeg + SQLite WAL) pour Windows 10/11, Linux et Android (APK arm64-v8a).",
         "author": {
@@ -83,7 +83,7 @@
             "name": "Comment installer l'application de façon permanente sur Windows 10 ou Windows 11 ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Exécutez l'installateur permanent 4k-free-video-dowloader_0.3.0_setup_x64.exe : il installe automatiquement 4k free video dowloader.exe, WebView2Loader.dll, vidgrab-cli.exe et uninstall.exe dans C:\\Program Files\\4k free video dowloader, crée les raccourcis Menu Démarrer et Bureau et enregistre le désinstallateur Windows."
+              "text": "Exécutez l'installateur permanent 4k.free.video.dowloader_0.5.1_windows_x64.zip : il installe automatiquement 4k free video dowloader.exe, WebView2Loader.dll, 4k-free-video-dowloader-cli.exe et uninstall.exe dans C:\\Program Files\\4k free video dowloader, crée les raccourcis Menu Démarrer et Bureau et enregistre le désinstallateur Windows."
             }
           },
           {
@@ -91,7 +91,7 @@
             "name": "Comment fonctionne le traitement audio IA et le mode CLI ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Le module audio IA s'appuie sur Demucs dans un environnement Python local avec détection CUDA/ROCm ou CPU, et bascule automatiquement sur les filtres DSP de FFmpeg si Demucs n'est pas installé. Le binaire vidgrab-cli fonctionne quant à lui sans interface graphique sur serveur SSH ou conteneur Docker Alpine musl."
+              "text": "Le module audio IA s'appuie sur Demucs dans un environnement Python local avec détection CUDA/ROCm ou CPU, et bascule automatiquement sur les filtres DSP de FFmpeg si Demucs n'est pas installé. Le binaire 4k-free-video-dowloader-cli fonctionne quant à lui sans interface graphique sur serveur SSH ou conteneur Docker Alpine musl."
             }
           },
           {
@@ -116,7 +116,7 @@
       <a class="site-brand" href="./">
         <img src="assets/icon-128.png" alt="" width="32" height="32">
         <span>4k free video dowloader</span>
-        <span class="version-chip">v0.3.0</span>
+        <span class="version-chip">v0.5.1</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
@@ -179,13 +179,13 @@
               <a
                 id="hero-download-btn"
                 class="btn-primary"
-                href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k-free-video-dowloader_0.3.0_setup_x64.exe"
+                href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v12m0 0-4-4m4 4 4-4" />
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                 </svg>
-                <span id="hero-download-label">Télécharger v0.3.0</span>
+                <span id="hero-download-label">Télécharger v0.5.1</span>
               </a>
 
               <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-" target="_blank" rel="noopener noreferrer">
@@ -198,7 +198,7 @@
             </div>
           </div>
 
-          <aside class="hero-visual-card" aria-label="Points clés de la version 0.3.0">
+          <aside class="hero-visual-card" aria-label="Points clés de la version 0.5.1">
             <div class="hero-card-head">
               <img
                 src="assets/logo.png"
@@ -209,7 +209,7 @@
                 loading="eager"
               >
               <div>
-                <div class="hero-card-title">4k free video dowloader v0.3.0</div>
+                <div class="hero-card-title">4k free video dowloader v0.5.1</div>
                 <div class="hero-card-sub">Binaire natif Rust • Zéro Electron</div>
               </div>
             </div>
@@ -229,7 +229,7 @@
               </li>
               <li>
                 <span class="fact-dot" aria-hidden="true">✓</span>
-                <span><strong>Desktop, Android &amp; Serveur</strong> : Windows 10/11, Linux (<code>.deb</code>, <code>.rpm</code>, <code>AppImage</code>), <strong>APK Android</strong> autonome et CLI <code>vidgrab-cli</code>.</span>
+                <span><strong>Desktop, Android &amp; Serveur</strong> : Windows 10/11, Linux (<code>.deb</code>, <code>.rpm</code>, <code>AppImage</code>), <strong>APK Android</strong> autonome et CLI <code>4k-free-video-dowloader-cli</code>.</span>
               </li>
             </ul>
           </aside>
@@ -244,7 +244,7 @@
                 <span class="dot-y"></span>
                 <span class="dot-g"></span>
               </div>
-              <span>Aperçu de l'interface — 4k free video dowloader v0.3.0</span>
+              <span>Aperçu de l'interface — 4k free video dowloader v0.5.1</span>
             </div>
             <span class="version-chip">Français / English • Base SQLite WAL</span>
           </div>
@@ -305,7 +305,7 @@
                   <div class="queue-card">
                     <div class="thumb-badge android">APK AUTONOME</div>
                     <div>
-                      <div class="queue-name">Moteur yt-dlp &amp; FFmpeg embarqué dans l'APK (58 Mo)</div>
+                      <div class="queue-name">Moteur yt-dlp &amp; FFmpeg embarqué dans l'APK (198 Mo)</div>
                       <div class="queue-info">Téléchargement 4K/8K, pause/reprise, extraction MP3/FLAC, découpe et filtres audio directement sur smartphone sans Termux.</div>
                       <div class="meter"><span style="inline-size: 100%;"></span></div>
                     </div>
@@ -372,7 +372,7 @@
                     <div class="thumb-badge">FFMPEG</div>
                     <div>
                       <div class="queue-name">Outils média : remux MP4 (+faststart), MP3 320 kbps, FLAC, H.264 et découpe trim</div>
-                      <div class="queue-info">Exécutés directement depuis l'interface ou via <code>vidgrab-cli ffmpeg</code>.</div>
+                      <div class="queue-info">Exécutés directement depuis l'interface ou via <code>4k-free-video-dowloader-cli ffmpeg</code>.</div>
                     </div>
                     <span class="status-pill">Sans perte</span>
                   </div>
@@ -382,14 +382,14 @@
 
             <div id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" hidden="until-found">
               <div class="panel-inner">
-                <pre class="cli-box"><span class="cli-g">$</span> vidgrab-cli diag
+                <pre class="cli-box"><span class="cli-g">$</span> 4k-free-video-dowloader-cli diag
 === 4k free video dowloader — Diagnostic Système ===
 Distribution : Windows / Ubuntu / Fedora / Arch / Alpine (x86_64 | libc | init)
 Affichage    : Wayland / X11 / WebView2 / Headless
-<span class="cli-c">yt-dlp       : détecté + mise à jour SHA-256 intégrée (`vidgrab-cli update`)</span>
+<span class="cli-c">yt-dlp       : détecté + mise à jour SHA-256 intégrée (`4k-free-video-dowloader-cli update`)</span>
 <span class="cli-c">ffmpeg       : détecté pour fusion vidéo/audio et découpe temporelle</span>
 
-<span class="cli-g">$</span> vidgrab-cli download "https://www.youtube.com/watch?v=dQw4w9WgXcQ" -q 2160 --mkv --subs fr,en</pre>
+<span class="cli-g">$</span> 4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=dQw4w9WgXcQ" -q 2160 --mkv --subs fr,en</pre>
               </div>
             </div>
           </div>
@@ -558,18 +558,18 @@ Affichage    : Wayland / X11 / WebView2 / Headless
     <section id="cli" class="section">
       <div class="container">
         <div class="cli-explorer">
-          <h2 style="font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); margin-block-end: 0.4rem;">Explorateur CLI (<code>vidgrab-cli</code>)</h2>
-          <p>Utilisable directement sous Windows (<code>vidgrab-cli.exe</code>) ou Linux serveur / Docker Alpine sans interface graphique.</p>
+          <h2 style="font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem); margin-block-end: 0.4rem;">Explorateur CLI (<code>4k-free-video-dowloader-cli</code>)</h2>
+          <p>Utilisable directement sous Windows (<code>4k-free-video-dowloader-cli.exe</code>) ou Linux serveur / Docker Alpine sans interface graphique.</p>
 
           <div class="cli-presets" role="group" aria-label="Exemples de commandes CLI">
-            <button type="button" class="preset-btn" aria-pressed="true" data-cmd='vidgrab-cli download "https://www.youtube.com/watch?v=VIDEO_ID" -q 2160 --mkv --subs fr,en'>Vidéo 4K MKV + SRT</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='vidgrab-cli download "https://www.youtube.com/watch?v=VIDEO_ID" --audio flac'>Audio FLAC lossless</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='vidgrab-cli ffmpeg trim entree.mp4 --start 00:30 --end 01:45'>Découpe FFmpeg trim</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='vidgrab-cli diag --json'>Diagnostic JSON</button>
+            <button type="button" class="preset-btn" aria-pressed="true" data-cmd='4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=VIDEO_ID" -q 2160 --mkv --subs fr,en'>Vidéo 4K MKV + SRT</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=VIDEO_ID" --audio flac'>Audio FLAC lossless</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='4k-free-video-dowloader-cli ffmpeg trim entree.mp4 --start 00:30 --end 01:45'>Découpe FFmpeg trim</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-cmd='4k-free-video-dowloader-cli diag --json'>Diagnostic JSON</button>
           </div>
 
           <div class="cli-output-row">
-            <code id="cli-command-code">vidgrab-cli download "https://www.youtube.com/watch?v=VIDEO_ID" -q 2160 --mkv --subs fr,en</code>
+            <code id="cli-command-code">4k-free-video-dowloader-cli download "https://www.youtube.com/watch?v=VIDEO_ID" -q 2160 --mkv --subs fr,en</code>
             <button id="cli-copy-btn" type="button" class="copy-btn">Copier</button>
           </div>
 
@@ -584,8 +584,8 @@ Affichage    : Wayland / X11 / WebView2 / Headless
     <section id="telechargement" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Télécharger la version v0.3.0</h2>
-          <p>Tous les fichiers sont hébergés sur GitHub Releases et accompagnés de leurs empreintes dans <a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+          <h2>Télécharger la version v0.5.1</h2>
+          <p>Tous les fichiers sont hébergés sur GitHub Releases et accompagnés de leurs empreintes dans <a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
         </div>
 
         <div class="os-grid">
@@ -598,12 +598,12 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">x86_64</span>
               </div>
-              <p>Installateur permanent (<code>9,9 Mo</code>) qui copie automatiquement <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code> et <code>vidgrab-cli.exe</code> dans <code>C:\Program Files\4k free video dowloader</code> avec raccourcis Menu Démarrer &amp; Bureau.</p>
+              <p>Installateur permanent (<code>9,1 Mo</code>) qui copie automatiquement <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code> et <code>4k-free-video-dowloader-cli.exe</code> dans <code>C:\Program Files\4k free video dowloader</code> avec raccourcis Menu Démarrer &amp; Bureau.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k-free-video-dowloader_0.3.0_setup_x64.exe">Installateur .exe (9,9 Mo)</a>
-                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader_0.3.0_windows_x64.zip">Archive .zip</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Installateur .exe (9,1 Mo)</a>
+                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Archive .zip</a>
               </div>
               <code class="os-cmd">Installe l'application + WebView2Loader.dll dans Program Files</code>
             </div>
@@ -618,11 +618,11 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">amd64 .deb</span>
               </div>
-              <p>Paquet natif <code>.deb</code> (<code>3,9 Mo</code>) pour Ubuntu LTS, Debian 13, Linux Mint, Pop!_OS, Zorin OS, Elementary, Kali et Parrot OS.</p>
+              <p>Paquet natif <code>.deb</code> (<code>4,6 Mo</code>) pour Ubuntu LTS, Debian 13, Linux Mint, Pop!_OS, Zorin OS, Elementary, Kali et Parrot OS.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader_0.3.0_amd64.deb">Télécharger .deb (3,9 Mo)</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_amd64.deb">Télécharger .deb (4,6 Mo)</a>
               </div>
               <code class="os-cmd">sudo apt install ./4k*.deb</code>
             </div>
@@ -637,11 +637,11 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">x86_64 .rpm</span>
               </div>
-              <p>Paquet natif <code>.rpm</code> (<code>4,0 Mo</code>) compatible Fedora, Nobara Linux, RHEL, AlmaLinux, Rocky Linux et openSUSE.</p>
+              <p>Paquet natif <code>.rpm</code> (<code>4,6 Mo</code>) compatible Fedora, Nobara Linux, RHEL, AlmaLinux, Rocky Linux et openSUSE.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader-0.3.0-1.x86_64.rpm">Télécharger .rpm (4,0 Mo)</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader-0.5.1-1.x86_64.rpm">Télécharger .rpm (4,6 Mo)</a>
               </div>
               <code class="os-cmd">sudo dnf install ./4k*.rpm</code>
             </div>
@@ -656,11 +656,11 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">arm64-v8a</span>
               </div>
-              <p>APK natif autonome (<code>58 Mo</code>) pour Android 7.0+ avec <code>youtubedl-android 0.18.1</code> et <code>FFmpeg</code> embarqués, menu Partager et interface mobile adaptée.</p>
+              <p>APK natif autonome (<code>198 Mo</code>) pour Android 7.0+ avec <code>youtubedl-android 0.18.1</code> et <code>FFmpeg</code> embarqués, menu Partager et interface mobile adaptée.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k-free-video-dowloader_0.3.0_android_arm64.apk">Télécharger APK (58 Mo)</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k-free-video-dowloader_0.5.1_android_arm64.apk">Télécharger APK (198 Mo)</a>
               </div>
               <code class="os-cmd">Android 7.0+ • Sauvegarde Download/4kFreeDownloader</code>
             </div>
@@ -675,12 +675,12 @@ Affichage    : Wayland / X11 / WebView2 / Headless
                 </div>
                 <span class="os-arch">Linux universel</span>
               </div>
-              <p>Exécutable portable AppImage (<code>111 Mo</code>) pour Arch, CachyOS, Manjaro, SteamOS, Bazzite, ou binaire <code>vidgrab-cli</code> (<code>3,2 Mo</code>) sans dépendance GTK.</p>
+              <p>Exécutable portable AppImage (<code>102 Mo</code>) pour Arch, CachyOS, Manjaro, SteamOS, Bazzite, ou binaire <code>4k-free-video-dowloader-cli</code> (<code>6,0 Mo</code>) sans dépendance GTK.</p>
             </div>
             <div>
               <div class="os-actions">
-                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader_0.3.0_amd64.AppImage">AppImage (111 Mo)</a>
-                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/vidgrab-cli">vidgrab-cli</a>
+                <a class="btn-primary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_amd64.AppImage">AppImage (102 Mo)</a>
+                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k-free-video-dowloader-cli">4k-free-video-dowloader-cli</a>
               </div>
               <code class="os-cmd">chmod +x 4k*.AppImage &amp;&amp; ./4k*.AppImage</code>
             </div>
@@ -700,7 +700,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
             <div>
               <div class="os-actions">
                 <a class="btn-secondary" href="guide-linux.html">Guide Linux &amp; Distros</a>
-                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
+                <a class="btn-secondary" href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/SHA256SUMS.txt">SHA256SUMS.txt</a>
               </div>
               <code class="os-cmd">git clone https://github.com/Fazerdino1/4k-free-video-dowloader-</code>
             </div>
@@ -735,28 +735,28 @@ Affichage    : Wayland / X11 / WebView2 / Headless
           <details>
             <summary>Comment installer l'application de façon permanente sur Windows 10 ou Windows 11 ?</summary>
             <div class="faq-body">
-              <p>Téléchargez et lancez l'installateur <code>4k-free-video-dowloader_0.3.0_setup_x64.exe</code> : il installe de façon permanente <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code>, <code>vidgrab-cli.exe</code> et <code>uninstall.exe</code> dans <code>C:\Program Files\4k free video dowloader</code>, crée vos raccourcis Menu Démarrer et Bureau, et enregistre l'application dans les Programmes Windows. Une archive portable <code>.zip</code> est également proposée.</p>
+              <p>Téléchargez et lancez l'installateur <code>4k.free.video.dowloader_0.5.1_windows_x64.zip</code> : il installe de façon permanente <code>4k free video dowloader.exe</code>, <code>WebView2Loader.dll</code>, <code>4k-free-video-dowloader-cli.exe</code> et <code>uninstall.exe</code> dans <code>C:\Program Files\4k free video dowloader</code>, crée vos raccourcis Menu Démarrer et Bureau, et enregistre l'application dans les Programmes Windows. Une archive portable <code>.zip</code> est également proposée.</p>
             </div>
           </details>
 
           <details>
             <summary>Comment fonctionne le traitement audio IA et le mode CLI ?</summary>
             <div class="faq-body">
-              <p>Le module audio IA utilise <strong>Demucs</strong> dans un environnement virtuel Python local (détection automatique CUDA/ROCm ou CPU) pour isoler la voix ou supprimer la musique, avec repli sur les filtres DSP de <code>FFmpeg</code> si Demucs n'est pas installé. Le binaire <code>vidgrab-cli</code> permet d'exécuter diagnostics, analyses, téléchargements et découpes FFmpeg sans interface graphique.</p>
+              <p>Le module audio IA utilise <strong>Demucs</strong> dans un environnement virtuel Python local (détection automatique CUDA/ROCm ou CPU) pour isoler la voix ou supprimer la musique, avec repli sur les filtres DSP de <code>FFmpeg</code> si Demucs n'est pas installé. Le binaire <code>4k-free-video-dowloader-cli</code> permet d'exécuter diagnostics, analyses, téléchargements et découpes FFmpeg sans interface graphique.</p>
             </div>
           </details>
 
           <details>
             <summary>Comment installer et utiliser la version Android (APK) ?</summary>
             <div class="faq-body">
-              <p>Téléchargez <code>4k-free-video-dowloader_0.3.0_android_arm64.apk</code> sur votre appareil Android 7.0+ (architecture 64 bits <code>arm64-v8a</code>) et autorisez l'installation depuis les sources inconnues si demandé. L'APK embarque déjà <code>youtubedl-android 0.18.1</code>, Python et <code>FFmpeg</code> : vous pouvez coller un lien ou utiliser le bouton <strong>Partager</strong> depuis YouTube/navigateur pour enregistrer vos médias dans <code>Download/4kFreeDownloader</code>.</p>
+              <p>Téléchargez <code>4k-free-video-dowloader_0.5.1_android_arm64.apk</code> sur votre appareil Android 7.0+ (architecture 64 bits <code>arm64-v8a</code>) et autorisez l'installation depuis les sources inconnues si demandé. L'APK embarque déjà <code>youtubedl-android 0.18.1</code>, Python et <code>FFmpeg</code> : vous pouvez coller un lien ou utiliser le bouton <strong>Partager</strong> depuis YouTube/navigateur pour enregistrer vos médias dans <code>Download/4kFreeDownloader</code>.</p>
             </div>
           </details>
 
           <details>
             <summary>Comment vérifier l'intégrité des exécutables ?</summary>
             <div class="faq-body">
-              <p>Comparez l'empreinte de votre fichier téléchargé avec le fichier officiel <a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/SHA256SUMS.txt">SHA256SUMS.txt</a> publié dans la Release <code>v0.3.0</code> (<code>sha256sum -c SHA256SUMS.txt</code> sous Linux ou <code>Get-FileHash</code> sous PowerShell).</p>
+              <p>Comparez l'empreinte de votre fichier téléchargé avec le fichier officiel <a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/SHA256SUMS.txt">SHA256SUMS.txt</a> publié dans la Release <code>v0.5.1</code> (<code>sha256sum -c SHA256SUMS.txt</code> sous Linux ou <code>Get-FileHash</code> sous PowerShell).</p>
             </div>
           </details>
         </section>
@@ -766,11 +766,11 @@ Affichage    : Wayland / X11 / WebView2 / Headless
     <!-- ==================== FICHE TECHNIQUE ==================== -->
     <section class="section" style="padding-block-start: 0;">
       <div class="container">
-        <h2 style="font-size: 1.25rem; margin-block-end: 1rem;">Fiche technique (v0.3.0)</h2>
+        <h2 style="font-size: 1.25rem; margin-block-end: 1rem;">Fiche technique (v0.5.1)</h2>
         <dl class="spec-grid">
           <div class="spec-cell">
             <dt>Version &amp; Date</dt>
-            <dd>v0.3.0 • 12 novembre 2026</dd>
+            <dd>v0.5.1 • 21 décembre 2026</dd>
           </div>
           <div class="spec-cell">
             <dt>Licence &amp; Auteur</dt>
@@ -801,19 +801,19 @@ Affichage    : Wayland / X11 / WebView2 / Headless
         <div>
           <h4>Téléchargements</h4>
           <ul>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k-free-video-dowloader_0.3.0_setup_x64.exe">Windows Installateur (.exe)</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k-free-video-dowloader_0.3.0_android_arm64.apk">Android APK (arm64)</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader_0.3.0_amd64.deb">Ubuntu / Debian (.deb)</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader-0.3.0-1.x86_64.rpm">Fedora / RHEL (.rpm)</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/4k.free.video.dowloader_0.3.0_amd64.AppImage">AppImage Linux</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_windows_x64.zip">Windows Installateur (.exe)</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k-free-video-dowloader_0.5.1_android_arm64.apk">Android APK (arm64)</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_amd64.deb">Ubuntu / Debian (.deb)</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader-0.5.1-1.x86_64.rpm">Fedora / RHEL (.rpm)</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/4k.free.video.dowloader_0.5.1_amd64.AppImage">AppImage Linux</a></li>
           </ul>
         </div>
         <div>
           <h4>Documentation</h4>
           <ul>
             <li><a href="guide-linux.html">Guide Linux &amp; CLI</a></li>
-            <li><a href="#cli">Commandes vidgrab-cli</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0/SHA256SUMS.txt">Empreintes SHA-256</a></li>
+            <li><a href="#cli">Commandes 4k-free-video-dowloader-cli</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1/SHA256SUMS.txt">Empreintes SHA-256</a></li>
             <li><a href="sitemap.xml">Plan du site XML</a></li>
           </ul>
         </div>
@@ -821,7 +821,7 @@ Affichage    : Wayland / X11 / WebView2 / Headless
           <h4>Code source GitHub</h4>
           <ul>
             <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-" target="_blank" rel="noopener noreferrer">Dépôt Fazerdino1</a></li>
-            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Release v0.3.0</a></li>
+            <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/tag/v0.5.1" target="_blank" rel="noopener noreferrer">Release v0.5.1</a></li>
             <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/actions" target="_blank" rel="noopener noreferrer">GitHub Actions CI</a></li>
             <li><a href="https://github.com/Fazerdino1/4k-free-video-dowloader-/issues" target="_blank" rel="noopener noreferrer">Signaler un bug</a></li>
           </ul>

@@ -1,33 +1,33 @@
 (() => {
   "use strict";
 
-  const RELEASE_BASE = "https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.3.0";
+  const RELEASE_BASE = "https://github.com/Fazerdino1/4k-free-video-dowloader-/releases/download/v0.5.1";
 
   const OS_TARGETS = {
     android: {
       label: "Télécharger l'APK Android (arm64)",
-      meta: "Android 7.0+ (arm64-v8a) • APK 58 Mo (youtubedl-android 0.18.1 + FFmpeg embarqués)",
-      url: `${RELEASE_BASE}/4k-free-video-dowloader_0.3.0_android_arm64.apk`,
+      meta: "Android 7.0+ (arm64-v8a) • APK 198 Mo (youtubedl-android 0.18.1 + FFmpeg embarqués)",
+      url: `${RELEASE_BASE}/4k-free-video-dowloader_0.5.1_android_arm64.apk`,
     },
     windows: {
-      label: "Télécharger l'Installateur Windows (.exe)",
-      meta: "Windows 10/11 x64 • Installateur permanent dans Programmes (4k free video dowloader.exe + WebView2Loader.dll + CLI)",
-      url: `${RELEASE_BASE}/4k-free-video-dowloader_0.3.0_setup_x64.exe`,
+      label: "Télécharger pour Windows x64 (.zip)",
+      meta: "Windows 10/11 x64 • Archive portable 9,1 Mo (4k free video dowloader.exe + WebView2Loader.dll + CLI)",
+      url: `${RELEASE_BASE}/4k.free.video.dowloader_0.5.1_windows_x64.zip`,
     },
     ubuntu: {
       label: "Télécharger pour Ubuntu / Debian (.deb)",
-      meta: "Paquet natif .deb x86_64 (3,9 Mo) • Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin, Kali",
-      url: `${RELEASE_BASE}/4k.free.video.dowloader_0.3.0_amd64.deb`,
+      meta: "Paquet natif .deb x86_64 (4,6 Mo) • Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin, Kali",
+      url: `${RELEASE_BASE}/4k.free.video.dowloader_0.5.1_amd64.deb`,
     },
     fedora: {
       label: "Télécharger pour Fedora / RHEL (.rpm)",
-      meta: "Paquet natif .rpm x86_64 (4,0 Mo) • Fedora, Nobara, RHEL, AlmaLinux, Rocky, openSUSE",
-      url: `${RELEASE_BASE}/4k.free.video.dowloader-0.3.0-1.x86_64.rpm`,
+      meta: "Paquet natif .rpm x86_64 (4,6 Mo) • Fedora, Nobara, RHEL, AlmaLinux, Rocky, openSUSE",
+      url: `${RELEASE_BASE}/4k.free.video.dowloader-0.5.1-1.x86_64.rpm`,
     },
     linux: {
       label: "Télécharger pour Linux (AppImage)",
-      meta: "AppImage universel x86_64 (111 Mo) • Fonctionne sur Arch, CachyOS, Manjaro, SteamOS, Bazzite",
-      url: `${RELEASE_BASE}/4k.free.video.dowloader_0.3.0_amd64.AppImage`,
+      meta: "AppImage universel x86_64 (102 Mo) • Fonctionne sur Arch, CachyOS, Manjaro, SteamOS, Bazzite",
+      url: `${RELEASE_BASE}/4k.free.video.dowloader_0.5.1_amd64.AppImage`,
     },
   };
 

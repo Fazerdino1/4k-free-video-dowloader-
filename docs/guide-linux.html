@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guide Linux &amp; CLI Headless — 4k free video dowloader</title>
-  <meta name="description" content="Compatibilité Linux et commandes exactes de vidgrab-cli pour Ubuntu, Debian, Linux Mint, Fedora, Arch Linux, Alpine musl, Docker et serveurs SSH.">
+  <meta name="description" content="Compatibilité Linux et commandes exactes de 4k-free-video-dowloader-cli pour Ubuntu, Debian, Linux Mint, Fedora, Arch Linux, Alpine musl, Docker et serveurs SSH.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#10b981">
   <link rel="canonical" href="https://fazerdino1.github.io/4k-free-video-dowloader-/guide-linux.html">
@@ -20,7 +20,7 @@
       <a class="site-brand" href="./">
         <img src="assets/icon-128.png" alt="" width="32" height="32">
         <span>4k free video dowloader</span>
-        <span class="version-chip">v0.3.0</span>
+        <span class="version-chip">v0.5.1</span>
       </a>
 
       <nav class="site-nav" aria-label="Navigation principale">
@@ -73,9 +73,9 @@
       <article class="os-card">
         <div>
           <h3>Serveurs &amp; Conteneurs Docker</h3>
-          <p>Le binaire <code>vidgrab-cli</code> n'embarque aucune dépendance GTK/WebKitGTK et inclut un <code>Dockerfile</code> multi-stage Alpine <code>musl</code> non-root pour Ubuntu Server, Debian, RHEL, Alma, Rocky et Alpine.</p>
+          <p>Le binaire <code>4k-free-video-dowloader-cli</code> n'embarque aucune dépendance GTK/WebKitGTK et inclut un <code>Dockerfile</code> multi-stage Alpine <code>musl</code> non-root pour Ubuntu Server, Debian, RHEL, Alma, Rocky et Alpine.</p>
         </div>
-        <code class="os-cmd">docker build -f packaging/docker/Dockerfile -t vidgrab-cli:latest .</code>
+        <code class="os-cmd">docker build -f packaging/docker/Dockerfile -t 4k-free-video-dowloader-cli:latest .</code>
       </article>
 
       <article class="os-card">
@@ -89,17 +89,17 @@
       <article class="os-card">
         <div>
           <h3>Commandes CLI vérifiées</h3>
-          <pre class="cli-box">vidgrab-cli diag --json
-vidgrab-cli update
-vidgrab-cli analyze "URL" --json
-vidgrab-cli download "URL" -q 2160 --mkv --subs fr,en
-vidgrab-cli ffmpeg trim entree.mp4 --start 00:15 --end 01:00</pre>
+          <pre class="cli-box">4k-free-video-dowloader-cli diag --json
+4k-free-video-dowloader-cli update
+4k-free-video-dowloader-cli analyze "URL" --json
+4k-free-video-dowloader-cli download "URL" -q 2160 --mkv --subs fr,en
+4k-free-video-dowloader-cli ffmpeg trim entree.mp4 --start 00:15 --end 01:00</pre>
         </div>
       </article>
     </div>
 
     <div style="text-align: center; margin-block-start: 2.5rem;">
-      <a class="btn-primary" href="./#telechargement">Voir tous les téléchargements v0.3.0</a>
+      <a class="btn-primary" href="./#telechargement">Voir tous les téléchargements v0.5.1</a>
     </div>
   </main>
 
